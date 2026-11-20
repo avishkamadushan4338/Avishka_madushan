@@ -44,9 +44,9 @@
   position: absolute;
   inset: -10%;
   background:
-    radial-gradient(38% 42% at 82% 12%, rgba(249, 109, 0, 0.28) 0%, transparent 70%),
-    radial-gradient(45% 50% at 8% 88%, rgba(249, 109, 0, 0.16) 0%, transparent 72%),
-    radial-gradient(60% 60% at 50% 50%, rgba(168, 85, 247, 0.10) 0%, transparent 70%);
+    radial-gradient(38% 42% at 82% 12%, rgba(0, 214, 160, 0.28) 0%, transparent 70%),
+    radial-gradient(45% 50% at 8% 88%, rgba(0, 214, 160, 0.16) 0%, transparent 72%),
+    radial-gradient(60% 60% at 50% 50%, rgba(84, 245, 181, 0.10) 0%, transparent 70%);
   filter: blur(20px);
   animation: heroMeshDrift 22s ease-in-out infinite alternate;
   will-change: transform;
@@ -70,7 +70,7 @@
 .hero-2030__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(8, 8, 15, 0.1);
+  background: rgba(2, 11, 9, 0.1);
 }
 
 /* Text sits in the bottom portion of the viewport (flex column,
@@ -86,8 +86,8 @@
   height: min(68vh, 540px);
   background: linear-gradient(180deg,
     transparent 0%,
-    rgba(8, 8, 15, 0.45) 12%,
-    rgba(8, 8, 15, 0.85) 34%,
+    rgba(2, 11, 9, 0.45) 12%,
+    rgba(2, 11, 9, 0.85) 34%,
     var(--p-dark) 68%
   );
 }
@@ -132,7 +132,7 @@
 }
 
 .hero-2030__name span {
-  background: linear-gradient(100deg, var(--p-orange) 0%, #ffb26b 55%, var(--p-orange) 100%);
+  background: linear-gradient(100deg, var(--p-orange) 0%, #54F5B5 55%, var(--p-orange) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -213,7 +213,7 @@
 .hero-2030__social a:focus-visible {
   background: var(--p-orange);
   border-color: var(--p-orange);
-  color: #fff;
+  color: #020B09;
   transform: translateY(-3px);
 }
 
@@ -313,8 +313,8 @@
 
   .hero-2030__scrim {
     background:
-      linear-gradient(90deg, var(--p-dark) 0%, var(--p-dark) 30%, rgba(8, 8, 15, 0.85) 42%, rgba(8, 8, 15, 0.15) 65%, transparent 100%),
-      linear-gradient(180deg, rgba(8, 8, 15, 0.3) 0%, transparent 30%, rgba(8, 8, 15, 0.5) 100%);
+      linear-gradient(90deg, var(--p-dark) 0%, var(--p-dark) 30%, rgba(2, 11, 9, 0.85) 42%, rgba(2, 11, 9, 0.15) 65%, transparent 100%),
+      linear-gradient(180deg, rgba(2, 11, 9, 0.3) 0%, transparent 30%, rgba(2, 11, 9, 0.5) 100%);
   }
 
   /* Desktop is a left/right split (text column sits on the solid dark
@@ -390,9 +390,9 @@ html[data-theme="light"] .hero-2030 {
 
 html[data-theme="light"] .hero-2030__mesh {
   background:
-    radial-gradient(38% 42% at 82% 12%, rgba(249, 109, 0, 0.16) 0%, transparent 70%),
-    radial-gradient(45% 50% at 8% 88%, rgba(249, 109, 0, 0.10) 0%, transparent 72%),
-    radial-gradient(60% 60% at 50% 50%, rgba(168, 85, 247, 0.06) 0%, transparent 70%);
+    radial-gradient(38% 42% at 82% 12%, rgba(8, 122, 85, 0.16) 0%, transparent 70%),
+    radial-gradient(45% 50% at 8% 88%, rgba(8, 122, 85, 0.10) 0%, transparent 72%),
+    radial-gradient(60% 60% at 50% 50%, rgba(84, 245, 181, 0.06) 0%, transparent 70%);
 }
 
 html[data-theme="light"] .hero-2030__photo {
@@ -400,28 +400,35 @@ html[data-theme="light"] .hero-2030__photo {
 }
 
 html[data-theme="light"] .hero-2030__scrim {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(232, 245, 239, 0.1);
 }
 
-/* Pure white (not --tl-bg's pale slate) so the text zone reads as a
+/* Soft White so the text zone reads as a
    decisive, high-contrast surface instead of a barely-there pastel wash
    that blends into the photo's highlights. */
 html[data-theme="light"] .hero-2030__text-scrim {
   background: linear-gradient(180deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.75) 8%,
-    rgba(255, 255, 255, 0.97) 26%,
-    #ffffff 52%
+    rgba(232, 245, 239, 0.75) 8%,
+    rgba(232, 245, 239, 0.97) 26%,
+    #E8F5EF 52%
   );
 }
 
 html[data-theme="light"] .hero-2030__eyebrow {
   color: var(--tl-orange-text);
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9), 0 1px 14px rgba(255, 255, 255, 0.7);
+  text-shadow: 0 1px 3px rgba(232, 245, 239, 0.9), 0 1px 14px rgba(232, 245, 239, 0.7);
 }
 
 html[data-theme="light"] .hero-2030__name {
   color: var(--tl-text);
+}
+
+/* Neon Mint on Soft White is ~1.7:1 — use the Emerald range for the gradient on light */
+html[data-theme="light"] .hero-2030__name span {
+  background: linear-gradient(100deg, #087A55 0%, #0A9467 55%, #087A55 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 html[data-theme="light"] .hero-2030__role {
@@ -462,7 +469,7 @@ html[data-theme="light"] .hero-2030__scroll-cue:focus-visible {
 
   html[data-theme="light"] .hero-2030__scrim {
     background:
-      linear-gradient(90deg, var(--tl-bg) 0%, var(--tl-bg) 32%, rgba(248, 250, 252, 0.55) 38%, transparent 48%),
-      linear-gradient(180deg, transparent 0%, transparent 80%, rgba(248, 250, 252, 0.25) 100%);
+      linear-gradient(90deg, var(--tl-bg) 0%, var(--tl-bg) 32%, rgba(232, 245, 239, 0.55) 38%, transparent 48%),
+      linear-gradient(180deg, transparent 0%, transparent 80%, rgba(232, 245, 239, 0.25) 100%);
   }
 }

@@ -43,7 +43,7 @@
         if (p.y < 0 || p.y > pCanvas.height) p.vy *= -1;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = '#F96D00';
+        ctx.fillStyle = '#00D6A0';
         ctx.globalAlpha = p.a;
         ctx.fill();
       });
@@ -119,7 +119,7 @@
     document.addEventListener('click', e => {
       const s = document.createElement('div');
       s.className = 'p-sparkle';
-      s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:#F96D00;`;
+      s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:#00D6A0;`;
       document.body.appendChild(s);
       setTimeout(() => s.remove(), 650);
     });
@@ -181,7 +181,7 @@
       hero.insertBefore(canvas, hero.firstChild);
 
       const ctx = canvas.getContext('2d');
-      const COLORS = ['#F96D00', '#e85d04', '#ff8c38'];
+      const COLORS = ['#00D6A0', '#087A55', '#54F5B5'];
 
       function resizeCanvas() {
         canvas.width  = hero.offsetWidth;
@@ -224,7 +224,7 @@
               ctx.beginPath();
               ctx.moveTo(particles[i].x, particles[i].y);
               ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.strokeStyle = '#F96D00'; /* keep orange */
+              ctx.strokeStyle = '#00D6A0'; /* keep orange */
               ctx.globalAlpha = (1 - d / 115) * 0.13;
               ctx.lineWidth = 0.5;
               ctx.stroke();

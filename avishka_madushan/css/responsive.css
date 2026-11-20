@@ -6,7 +6,7 @@
    (e.g. white splash screen, invisible dark-on-dark body text). */
 
 :root {
-  --focus-color: 56 189 248; /* sky-400, keyboard focus ring only */
+  --focus-color: 84 245 181; /* sky-400, keyboard focus ring only */
 }
 
 /* Fluid body copy size — theme's own color/background are left alone */

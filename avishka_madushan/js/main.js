@@ -39,7 +39,7 @@
 
 			var animateParticles = function() {
 				ctx.clearRect(0, 0, canvas.width, canvas.height);
-				ctx.fillStyle = 'rgba(249, 109, 0, 0.3)';
+				ctx.fillStyle = 'rgba(0, 214, 160, 0.3)';
 
 				particles.forEach(function(p) {
 					p.x += p.speedX;

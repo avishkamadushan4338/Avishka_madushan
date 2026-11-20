@@ -24,7 +24,7 @@
    — so light/dark read as one system, just inverted, not two
    unrelated palettes bolted together.
 
-   Brand orange (#F96D00) is ~2.8:1 on this bg/white — fails WCAG AA
+   Brand orange (#087A55) is ~2.8:1 on this bg/white — fails WCAG AA
    as text even at large sizes. It's used for backgrounds, icons,
    borders and fills (where that doesn't matter) via --tl-orange, and
    a darkened, AA-safe --tl-orange-text (~5:1) for anywhere it's
@@ -32,19 +32,19 @@
    ═══════════════════════════════════════════════════════════ */
 
 html[data-theme="light"] {
-  --tl-bg:          #F8FAFC;  /* slate-50 */
-  --tl-surface:     #FFFFFF;
-  --tl-surface-2:   #F1F5F9;  /* slate-100, for tracks/subtle fills */
-  --tl-text:        #0F172A;  /* slate-900 */
-  --tl-text-soft:   #475569;  /* slate-600 */
-  --tl-text-mute:   #64748B;  /* slate-500 — slate-400 measured under 3:1, too low for real text */
-  --tl-border:      rgba(15, 23, 42, 0.08);
-  --tl-border-firm: rgba(15, 23, 42, 0.14);
-  --tl-shadow:      rgba(15, 23, 42, 0.10);
-  --tl-shadow-lift: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(15, 23, 42, 0.09);
-  --tl-orange:      #F96D00;  /* brand — backgrounds/icons/borders/fills only, not text */
-  --tl-orange-text: #C2410C;  /* orange-700, AA-safe on white/bg (~5:1) */
-  --tl-orange-tint: rgba(249, 109, 0, 0.10);
+  --tl-bg:          #E8F5EF;  /* Soft White */
+  --tl-surface:     #F6FCF9;
+  --tl-surface-2:   #D5EBE1;  /* tinted fill for tracks */
+  --tl-text:        #020B09;  /* Obsidian Black */
+  --tl-text-soft:   #1F3D34;
+  --tl-text-mute:   #476A5D;  /* ~5:1 on Soft White */
+  --tl-border:      rgba(2, 11, 9, 0.08);
+  --tl-border-firm: rgba(2, 11, 9, 0.14);
+  --tl-shadow:      rgba(2, 11, 9, 0.10);
+  --tl-shadow-lift: 0 1px 2px rgba(2, 11, 9, 0.04), 0 12px 28px rgba(2, 11, 9, 0.09);
+  --tl-orange:      #087A55;  /* brand — backgrounds/icons/borders/fills only, not text */
+  --tl-orange-text: #087A55;  /* orange-700, AA-safe on white/bg (~5:1) */
+  --tl-orange-tint: rgba(8, 122, 85, 0.10);
 }
 
 /* ── Scrollbars ── */
@@ -59,10 +59,10 @@ html[data-theme="light"] ::-webkit-scrollbar-track {
   background: var(--tl-surface-2) !important;
 }
 html[data-theme="light"] ::-webkit-scrollbar-thumb {
-  background-color: rgba(194, 65, 12, 0.45) !important; /* --tl-orange-text at reduced opacity */
+  background-color: rgba(8, 122, 85, 0.45) !important; /* --tl-orange-text at reduced opacity */
 }
 html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(194, 65, 12, 0.7) !important;
+  background-color: rgba(8, 122, 85, 0.7) !important;
 }
 html[data-theme="light"] ::-webkit-scrollbar-thumb:active {
   background-color: var(--tl-orange-text) !important;
@@ -79,12 +79,12 @@ html[data-theme="light"] body {
 
 /* ── Navbar ── */
 html[data-theme="light"] .ftco-navbar-light:not(.scrolled) {
-  background: linear-gradient(180deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.55) 70%, transparent 100%) !important;
+  background: linear-gradient(180deg, rgba(232, 245, 239, 0.94) 0%, rgba(232, 245, 239, 0.55) 70%, transparent 100%) !important;
 }
 html[data-theme="light"] .ftco-navbar-light.scrolled {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-color: rgba(249, 109, 0, 0.25) !important;
-  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(249, 109, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  background: rgba(246, 252, 249, 0.88) !important;
+  border-color: rgba(8, 122, 85, 0.25) !important;
+  box-shadow: 0 8px 32px rgba(2, 11, 9, 0.14), 0 0 0 1px rgba(8, 122, 85, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
 }
 html[data-theme="light"] .ftco-navbar-light .navbar-brand { color: var(--tl-text) !important; }
 html[data-theme="light"] .ftco-navbar-light .navbar-nav > .nav-item > .nav-link { color: var(--tl-text-soft) !important; }
@@ -102,12 +102,12 @@ html[data-theme="light"] .ftco-navbar-light.scrolled .nav-item > .nav-link.activ
   html[data-theme="light"] .ftco-navbar-light,
   html[data-theme="light"] .ftco-navbar-light:not(.scrolled),
   html[data-theme="light"] .ftco-navbar-light.scrolled {
-    background: rgba(255, 255, 255, 0.96) !important;
-    box-shadow: 0 2px 20px rgba(15, 23, 42, 0.14) !important;
+    background: rgba(246, 252, 249, 0.96) !important;
+    box-shadow: 0 2px 20px rgba(2, 11, 9, 0.14) !important;
   }
   html[data-theme="light"] .ftco-navbar-light .navbar-collapse {
-    background: rgba(255, 255, 255, 0.99) !important;
-    border-top-color: rgba(249, 109, 0, 0.15) !important;
+    background: rgba(246, 252, 249, 0.99) !important;
+    border-top-color: rgba(8, 122, 85, 0.15) !important;
   }
   html[data-theme="light"] .ftco-navbar-light .nav-item > .nav-link {
     color: var(--tl-text-soft) !important;
@@ -139,18 +139,17 @@ html[data-theme="light"] .btn.btn-white.btn-outline-white:hover {
    style.css hardcodes these to violet (#A855F7) even though premium.css's
    own hover glow on this class is already an orange shadow — a pre-existing
    mismatch in the dark theme. Left alone there, but the light theme is a
-   clean slate: make the primary CTA actually brand-orange, with the same
-   dark-text-on-bright-pill pattern the original button already used
-   (dark text reads far better than white on a fill this light: ~6:1 vs ~3:1). */
+   clean slate: make the primary CTA brand emerald (#087A55) with white
+   text (~5.4:1). */
 html[data-theme="light"] .btn.btn-primary {
   background: var(--tl-orange) !important;
   border-color: var(--tl-orange) !important;
-  color: var(--tl-text) !important;
+  color: #fff !important;
 }
 html[data-theme="light"] .btn.btn-primary:hover {
-  background: #E05F00 !important;
-  border-color: #E05F00 !important;
-  color: var(--tl-text) !important;
+  background: #066646 !important;
+  border-color: #066646 !important;
+  color: #fff !important;
 }
 
 /* ── Section headings & body copy ──
@@ -158,7 +157,7 @@ html[data-theme="light"] .btn.btn-primary:hover {
    premium/editorial rather than "every heading is a crayon." */
 html[data-theme="light"] .heading-section h2 { color: var(--tl-text) !important; }
 html[data-theme="light"] .heading-section p { color: var(--tl-text-soft) !important; }
-html[data-theme="light"] h2.big { color: rgba(15, 23, 42, 0.04) !important; }
+html[data-theme="light"] h2.big { color: rgba(2, 11, 9, 0.04) !important; }
 
 /* ── Blog cards ── */
 html[data-theme="light"] .blog-entry {
@@ -183,7 +182,7 @@ html[data-theme="light"] .about-2030__headline span { color: var(--tl-orange-tex
 html[data-theme="light"] .about-2030__bio { color: var(--tl-text-soft) !important; }
 
 html[data-theme="light"] .about-2030__float-card {
-  background: linear-gradient(180deg, #FFFFFF, var(--tl-surface-2)) !important;
+  background: linear-gradient(180deg, var(--tl-surface), var(--tl-surface-2)) !important;
   border-color: var(--tl-border) !important;
   box-shadow: var(--tl-shadow-lift) !important;
 }
@@ -203,7 +202,7 @@ html[data-theme="light"] .about-2030__stat-label { color: var(--tl-text-mute) !i
 html[data-theme="light"] .about-2030__focus-label { color: var(--tl-text-mute) !important; }
 html[data-theme="light"] .about-2030__focus-tags span {
   background: var(--tl-orange-tint) !important;
-  border-color: rgba(249,109,0,.3) !important;
+  border-color: rgba(8, 122, 85,.3) !important;
   color: var(--tl-orange-text) !important;
 }
 
@@ -217,38 +216,38 @@ html[data-theme="light"] .edu-rail::before {
   opacity: .85;
 }
 html[data-theme="light"] .edu-rail::after {
-  background: rgba(249,109,0,.35) !important;
+  background: rgba(8, 122, 85,.35) !important;
   opacity: .35 !important;
 }
 /* Opaque solid base (--tl-surface) under the tinted gradient — the previous
    rgba-only fill was translucent, so the timeline line behind it bled
    straight through the icon instead of appearing to stop at its edge. */
 html[data-theme="light"] .edu-icon {
-  background: linear-gradient(135deg, rgba(249,109,0,.14), rgba(249,109,0,.03)) var(--tl-surface) !important;
-  border-color: rgba(249,109,0,.3) !important;
-  box-shadow: 0 0 0 6px var(--tl-bg), 0 8px 16px rgba(15,23,42,.1) !important;
+  background: linear-gradient(135deg, rgba(8, 122, 85,.14), rgba(8, 122, 85,.03)) var(--tl-surface) !important;
+  border-color: rgba(8, 122, 85,.3) !important;
+  box-shadow: 0 0 0 6px var(--tl-bg), 0 8px 16px rgba(2, 11, 9,.1) !important;
 }
 html[data-theme="light"] .edu-icon i { color: var(--tl-orange-text) !important; }
 html[data-theme="light"] .edu-item.is-current .edu-icon {
-  background: linear-gradient(135deg, var(--tl-orange) 0%, #FFA94D 100%) !important;
+  background: linear-gradient(135deg, var(--tl-orange) 0%, #0A9467 100%) !important;
   border-color: var(--tl-orange) !important;
-  box-shadow: 0 0 0 6px var(--tl-bg), 0 0 0 4px rgba(249,109,0,.16), 0 8px 20px rgba(249,109,0,.25) !important;
+  box-shadow: 0 0 0 6px var(--tl-bg), 0 0 0 4px rgba(8, 122, 85,.16), 0 8px 20px rgba(8, 122, 85,.25) !important;
 }
 html[data-theme="light"] .edu-item.is-current .edu-icon i { color: #fff !important; }
 
 html[data-theme="light"] .edu-card {
-  background: linear-gradient(180deg, #FFFFFF, var(--tl-surface-2)) !important;
+  background: linear-gradient(180deg, var(--tl-surface), var(--tl-surface-2)) !important;
   border: 1px solid var(--tl-border) !important;
   box-shadow: var(--tl-shadow-lift) !important;
   backdrop-filter: none !important;
 }
 html[data-theme="light"] .edu-item.is-current .edu-card {
-  border-color: rgba(249,109,0,.3) !important;
-  box-shadow: 0 0 0 1px rgba(249,109,0,.1), 0 16px 34px rgba(15,23,42,.1) !important;
+  border-color: rgba(8, 122, 85,.3) !important;
+  box-shadow: 0 0 0 1px rgba(8, 122, 85,.1), 0 16px 34px rgba(2, 11, 9,.1) !important;
 }
 html[data-theme="light"] .edu-card:hover {
-  border-color: rgba(249,109,0,.3) !important;
-  box-shadow: 0 20px 40px rgba(15,23,42,.12), 0 0 0 1px rgba(249,109,0,.18) !important;
+  border-color: rgba(8, 122, 85,.3) !important;
+  box-shadow: 0 20px 40px rgba(2, 11, 9,.12), 0 0 0 1px rgba(8, 122, 85,.18) !important;
 }
 html[data-theme="light"] .edu-date { color: var(--tl-orange-text) !important; }
 html[data-theme="light"] .edu-status {
@@ -275,27 +274,27 @@ html[data-theme="light"] .services-group-label .services-group-line {
 }
 
 html[data-theme="light"] #services-section .services-1 {
-  background: linear-gradient(180deg, #FFFFFF, var(--tl-surface-2)) !important;
+  background: linear-gradient(180deg, var(--tl-surface), var(--tl-surface-2)) !important;
   border: 1px solid var(--tl-border) !important;
   box-shadow: var(--tl-shadow-lift) !important;
   backdrop-filter: none !important;
 }
 html[data-theme="light"] #services-section .services-1:hover {
-  border-color: rgba(249,109,0,.35) !important;
-  box-shadow: 0 20px 46px rgba(15,23,42,.14), 0 0 0 1px rgba(249,109,0,.2) !important;
+  border-color: rgba(8, 122, 85,.35) !important;
+  box-shadow: 0 20px 46px rgba(2, 11, 9,.14), 0 0 0 1px rgba(8, 122, 85,.2) !important;
 }
 html[data-theme="light"] #services-section .services-1::after {
-  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(249,109,0,.12) 0%, transparent 70%) !important;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(8, 122, 85,.12) 0%, transparent 70%) !important;
 }
 html[data-theme="light"] #services-section .services-index {
-  color: rgba(15,23,42,.07) !important;
+  color: rgba(2, 11, 9,.07) !important;
 }
 html[data-theme="light"] #services-section .services-1:hover .services-index {
-  color: rgba(249,109,0,.28) !important;
+  color: rgba(8, 122, 85,.28) !important;
 }
 html[data-theme="light"] #services-section .services-1 .icon {
-  background: linear-gradient(135deg, #F96D00 0%, #FFA94D 100%) !important;
-  box-shadow: 0 8px 20px rgba(249,109,0,.22) !important;
+  background: linear-gradient(135deg, #087A55 0%, #0A9467 100%) !important;
+  box-shadow: 0 8px 20px rgba(8, 122, 85,.22) !important;
 }
 html[data-theme="light"] #services-section .services-1 .icon i {
   color: #fff !important;
@@ -337,7 +336,7 @@ html[data-theme="light"] .skill-tags li {
   color: var(--tl-text-soft) !important;
 }
 html[data-theme="light"] .skill-tags li:hover {
-  background: var(--tl-orange-lo, rgba(249,109,0,.08)) !important;
+  background: var(--tl-orange-lo, rgba(8, 122, 85,.08)) !important;
   border-color: var(--tl-orange) !important;
 }
 
@@ -381,12 +380,12 @@ html[data-theme="light"] .tech-tag:hover {
 
 /* ── Project case-study panel (.pm-modal — mirrors .vlog-modal below) ── */
 html[data-theme="light"] .pm-modal-backdrop {
-  background: rgba(15, 23, 42, 0.45) !important;
+  background: rgba(2, 11, 9, 0.45) !important;
 }
 html[data-theme="light"] .pm-modal-content {
   background: var(--tl-surface) !important;
   color: var(--tl-text-soft) !important;
-  box-shadow: -24px 0 60px rgba(15, 23, 42, 0.18) !important;
+  box-shadow: -24px 0 60px rgba(2, 11, 9, 0.18) !important;
 }
 html[data-theme="light"] .pm-modal-progress { background: var(--tl-border) !important; }
 html[data-theme="light"] .pm-modal-topbar {
@@ -453,7 +452,7 @@ html[data-theme="light"] .pm-action-btn.pm-action-demo {
 }
 html[data-theme="light"] .pm-action-btn.pm-action-pdf {
   background: var(--tl-orange-tint) !important;
-  border-color: rgba(249, 109, 0, 0.3) !important;
+  border-color: rgba(8, 122, 85, 0.3) !important;
   color: var(--tl-orange-text) !important;
 }
 
@@ -471,7 +470,7 @@ html[data-theme="light"] .contact-card {
   color: var(--tl-text-soft) !important;
 }
 html[data-theme="light"] .contact-card:hover {
-  box-shadow: 0 22px 52px rgba(249, 109, 0, .14), 0 0 0 1px rgba(249, 109, 0, .25) !important;
+  box-shadow: 0 22px 52px rgba(8, 122, 85, .14), 0 0 0 1px rgba(8, 122, 85, .25) !important;
 }
 html[data-theme="light"] .contact-card h3 { color: var(--tl-text) !important; }
 html[data-theme="light"] .contact-card-value { color: var(--tl-text) !important; }
@@ -483,10 +482,10 @@ html[data-theme="light"] .contact-card-note { color: var(--tl-text-mute) !import
    confident stage rather than clashing with the rest of the light page. */
 html[data-theme="light"] .contact-cta {
   background:
-    radial-gradient(120% 160% at 100% 0%, rgba(255, 214, 168, .55) 0%, transparent 55%),
-    linear-gradient(120deg, #FF8A3D 0%, var(--tl-orange) 55%, #C2410C 100%) !important;
-  border-color: rgba(194, 65, 12, .35) !important;
-  box-shadow: 0 30px 70px -24px rgba(194, 65, 12, .38), inset 0 1px 0 rgba(255,255,255,.35) !important;
+    radial-gradient(120% 160% at 100% 0%, rgba(84, 245, 181, .55) 0%, transparent 55%),
+    linear-gradient(120deg, #0A9467 0%, var(--tl-orange) 55%, #087A55 100%) !important;
+  border-color: rgba(8, 122, 85, .35) !important;
+  box-shadow: 0 30px 70px -24px rgba(8, 122, 85, .38), inset 0 1px 0 rgba(255,255,255,.35) !important;
 }
 html[data-theme="light"] .contact-cta-orb {
   background: radial-gradient(circle, rgba(255, 255, 255, .5) 0%, transparent 70%) !important;
@@ -495,7 +494,7 @@ html[data-theme="light"] .contact-cta::after {
   background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 1px, transparent 1px 26px) !important;
 }
 html[data-theme="light"] .contact-cta-status {
-  color: #FFF3E6 !important;
+  color: #E8F5EF !important;
   background: rgba(255, 255, 255, .16) !important;
   border-color: rgba(255, 255, 255, .35) !important;
 }
@@ -515,14 +514,14 @@ html[data-theme="light"] .contact-cta-btn:hover {
    Kept light for full-page consistency (rather than a permanently-dark
    band) since the goal is one coherent light experience end to end. */
 html[data-theme="light"] .pf-footer {
-  background: linear-gradient(175deg, #FFFFFF 0%, #F1F5F9 100%) !important;
-  border-top-color: rgba(249, 109, 0, 0.25) !important;
+  background: linear-gradient(175deg, #F6FCF9 0%, #D5EBE1 100%) !important;
+  border-top-color: rgba(8, 122, 85, 0.25) !important;
 }
 html[data-theme="light"] .pf-footer-logo { color: var(--tl-text) !important; }
 html[data-theme="light"] .pf-footer-tagline { color: var(--tl-text-mute) !important; }
 html[data-theme="light"] .pf-footer-socials a {
   color: var(--tl-text-soft) !important;
-  border-color: rgba(249, 109, 0, 0.35) !important;
+  border-color: rgba(8, 122, 85, 0.35) !important;
 }
 html[data-theme="light"] .pf-footer-socials a:hover {
   background: var(--tl-orange) !important;
@@ -531,7 +530,7 @@ html[data-theme="light"] .pf-footer-socials a:hover {
 }
 html[data-theme="light"] .pf-footer-col h4 {
   color: var(--tl-text) !important;
-  border-bottom-color: rgba(249, 109, 0, 0.3) !important;
+  border-bottom-color: rgba(8, 122, 85, 0.3) !important;
 }
 html[data-theme="light"] .pf-footer-col ul li,
 html[data-theme="light"] .pf-footer-col ul li a {
@@ -549,12 +548,12 @@ html[data-theme="light"] .pf-footer-bottom-tag strong { color: var(--tl-orange-t
 
 /* ── Blog article panel (slide-in reader) ── */
 html[data-theme="light"] .vlog-modal-backdrop {
-  background: rgba(15, 23, 42, 0.45) !important;
+  background: rgba(2, 11, 9, 0.45) !important;
 }
 html[data-theme="light"] .vlog-modal-content {
   background: var(--tl-surface) !important;
   color: var(--tl-text-soft) !important;
-  box-shadow: -24px 0 60px rgba(15, 23, 42, 0.18) !important;
+  box-shadow: -24px 0 60px rgba(2, 11, 9, 0.18) !important;
 }
 html[data-theme="light"] .vlog-modal-progress { background: var(--tl-border) !important; }
 html[data-theme="light"] .vlog-modal-topbar {
