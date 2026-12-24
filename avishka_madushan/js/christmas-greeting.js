@@ -30,12 +30,12 @@
   /* Scene size in its own units; CSS scales the canvas and the SVG to the popup. */
   var LAYOUT = PHONE ? {
     w: 358, h: 600, skyX: -505, skyH: 1.04,
-    path: [[-330, -430], [-20, -300], [100, -200], [142, -150], [156, -122]], size: [0.6, 0.31],
+    path: [[-330, -430], [-20, -300], [90, -178], [152, -126], [184, -112]], size: [0.66, 0.325], sleigh: 1.35,
     lines: [{ from: 0, to: 5, k: 0.52, x: 58, y: 304 }, { from: 5, to: 14, k: 0.52, x: 28, y: 398, shift: 500.4 }],
     snow: 750, sparks: 150
   } : {
     w: 1030, h: 640, skyX: 0, skyH: 1.12,
-    path: [[-620, -520], [-40, -330], [330, -150], [600, -120], [742, -104]], size: [1.02, 0.5],
+    path: [[-620, -520], [-40, -330], [330, -150], [600, -112], [728, -98]], size: [1.12, 0.6], sleigh: 1.22,
     lines: [{ from: 0, to: 14, k: 0.67, x: 178, y: 345, shift: 0 }],
     snow: 1500, sparks: 240
   };
@@ -353,6 +353,11 @@
       return [f.x + cos(f.angle) * dx - sin(f.angle) * dy, f.y + sin(f.angle) * dx + cos(f.angle) * dy];
     }
 
+    /* Santa's sleigh is drawn larger than the reindeer, growing back from the point where the reins are tied */
+    function onSleigh(f, x, y) {
+      return onTeam(f, 398 + (x - 398) * LAYOUT.sleigh, 131 + (y - 131) * LAYOUT.sleigh);
+    }
+
     function drawRope(program, f, from, to) {
       var strip = [], steps = 16;
       var via = [(from[0] + to[0]) / 2, Math.max(from[1], to[1]) + 5];
@@ -394,7 +399,7 @@
         var life = 1.1 + hash(i) * 1.1, phase = hash(i + 900);
         var born = (Math.floor(t / life + phase) - phase) * life, age = t - born, light = 0, s = [0, 0];
         if (born > 0.4) {
-          s = onTeam(flight(born), 20 + hash(i + 50) * 330, 255 + hash(i + 77) * 30);
+          s = onSleigh(flight(born), 20 + hash(i + 50) * 330, 255 + hash(i + 77) * 30);
           s[0] -= age * 18 * hash(i + 5) * reach;
           s[1] += (sin(age * 5 + i) * 3 - age * age * 16 - age * 10) * reach;
           light = Math.pow(1 - age / life, 1.5) * (0.6 + 0.4 * sin(t * 14 + i * 3));
@@ -435,13 +440,13 @@
         [588, 150, sin(t * 5) * 0.24, function (x, y) { return smooth(545, 572, x) * (1 - smooth(660, 700, x)) * (1 - smooth(96, 168, y)); }],
         [400, 80, sin(t * 7) * 0.16, function (x, y) { return (1 - smooth(340, 400, x)) * (1 - smooth(115, 135, y)) * smooth(300, 308, x); }],
         [911, 335, sin(t * 3.4) * 0.16, function (x, y) { return smooth(872, 880, x) * (1 - smooth(944, 952, x)) * smooth(340, 352, y) * (1 - smooth(475, 485, y)); }]
-      ], function (x, y) { return onTeam(f, x * 400 / 1100, 14 + y * 400 / 1100); });
+      ], function (x, y) { return onSleigh(f, x * 400 / 1100, 14 + y * 400 / 1100); });
 
       /* lantern glow */
-      var lamp = onTeam(f, 912 * 400 / 1100 - sin(t * 3.4) * 4, 14 + 410 * 400 / 1100);
+      var lamp = onSleigh(f, 912 * 400 / 1100 - sin(t * 3.4) * 4, 14 + 410 * 400 / 1100);
       gl.blendFunc(gl.ONE, gl.ONE);
       program = use('spark', { ratio: ratio });
-      sparkData.set([lamp[0], lamp[1], (150 + 14 * sin(t * 9) + 8 * sin(t * 14)) * f.size, 0.8], 0);
+      sparkData.set([lamp[0], lamp[1], (150 + 14 * sin(t * 9) + 8 * sin(t * 14)) * f.size * LAYOUT.sleigh, 0.8], 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, sparkBuffer);
       gl.bufferData(gl.ARRAY_BUFFER, sparkData.subarray(0, 4), gl.DYNAMIC_DRAW);
       attribute(program, 'p', sparkBuffer, 4);

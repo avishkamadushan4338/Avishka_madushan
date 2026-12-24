@@ -73,7 +73,7 @@ html.xmas-open { overflow: hidden; }
   max-width: 24em;
   margin: 0 auto;
   color: #fff;
-  font: 400 clamp(18px, 2.2vw, 24px)/1.42 'IBM Plex Sans', Arial, sans-serif;
+  font: 400 clamp(18px, 2.2vw, 24px)/1.42 'Instrument Sans', Arial, sans-serif;
 }
 .xmas-message .xmas-sign {
   padding-top: .15em;
