@@ -104,17 +104,12 @@
   /* ── Scene 1: the portrait walks from the hero to the introduction ── */
   var opening = $('.opening'), me = $('.me'), photo = $('.me-photo'), light = $('.me-light'), glow = $('.me-glow');
   var name = $('.name'), intro = [$('.hero-intro'), $('.hero-actions')];
-  var city = $('.city'), cityShade = $('.city-shade'), trees = $$('.tree'), bells = $$('.bells'), swing = 0, lastTop = 0;
-  /* scrolling drives down the snowy street, past the trees */
+  var city = $('.city'), cityShade = $('.city-shade'), bells = $$('.bells'), swing = 0, lastTop = 0;
+  /* scrolling drives down the snowy street */
   function drawCity(t, dt, top, k, mx, my) {
     var a = out(part(t, 0, 2.6)), away = Math.min(1, k * 1.9);
     city.style.transform = 'translate3d(' + px(mx * -14) + ',' + px(my * -6) + ',0) scale(' + (mix(1.22, 1.02, a) + k * 0.55 + sin(t * 0.25) * 0.008).toFixed(4) + ')';
     cityShade.style.setProperty('--dim', mix(0.9, k * 0.72, a).toFixed(3));
-    trees.forEach(function (tree) {
-      var r = out(part(t, 0.7, 2.3));
-      tree.style.transform = 'translate3d(' + px(away * vw * 0.5 + (1 - r) * 60 - mx * 26) + ',' + px((1 - r) * vh * 0.5 + away * vh * 0.2) +
-        ',0) rotate(' + turn(sin(t * 0.9) * 0.9) + ') scale(' + (1 + away * 0.7).toFixed(4) + ')';
-    });
     /* bells swing on their ribbons, harder when the page moves */
     swing += (Math.min(9, Math.abs(top - lastTop) * 0.3) - swing) * Math.min(1, dt * 2.4);
     lastTop = top;

@@ -86,18 +86,13 @@ html:not(.winter) #snow, html:not(.motion) #snow { display: none; }
 @keyframes turn { to { transform: rotate(360deg); } }
 .city-shade { position: absolute; inset: 0; background: radial-gradient(34vw 40vh at 8% 54%, #050B28E0, #050B2800), radial-gradient(34vw 40vh at 92% 54%, #050B28E0, #050B2800), linear-gradient(#050B28B0, #050B2800 26%, #050B2800 74%, #050B28); }
 .city-shade::after { content: ''; position: absolute; inset: 0; background: #070F34; opacity: var(--dim, 0); }
-.tree { position: absolute; bottom: calc(var(--me-h) * .235); height: calc(var(--me-h) * .47); aspect-ratio: 419/840; transform-origin: 50% 97%; }
-.tree img, .bells img { position: relative; display: block; width: 100%; height: 100%; }
-.tree::before { content: ''; position: absolute; left: 50%; top: 8%; width: 150%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(#FFC44D88, #FFC44D22 34%, #FFC44D00 66%); }
-.motion .live .tree::before { animation: glow 3.4s ease-in-out infinite alternate; }
-@keyframes glow { from { opacity: .45; } }
-.tree { left: calc(50% + var(--me-h) * .235); }
+.bells img { position: relative; display: block; width: 100%; height: 100%; }
 .bells { position: absolute; top: 0; width: calc(var(--me-h) * .17); padding-top: calc(var(--me-top) + var(--me-h) * .02); transform-origin: 50% 0; }
 .bells img { height: auto; }
 .bells::before { content: ''; position: absolute; left: 50%; top: 0; bottom: calc(var(--me-h) * .13); width: 6px; translate: -50% 0; background: linear-gradient(90deg, #0B1F86, #3F66F0 45%, #0B1F86); }
 .bells-left { right: calc(50% + var(--me-h) * .37); }
 .bells-right { left: calc(50% + var(--me-h) * .37); }
-html:not(.winter) :is(.city, .city-shade, .tree, .bells) { display: none; }
+html:not(.winter) :is(.city, .city-shade, .bells) { display: none; }
 
 .motion .stage { position: sticky; top: 0; margin-bottom: -100vh; margin-bottom: -100svh; }
 /* the portrait stands at the bottom of the screen and sinks into the street haze */
@@ -321,9 +316,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .motion .stage { height: 100svh; }
   :root { --me-top: 84px; --me-h: min(66svh, 146vw, 100svh - 254px); }
   .hero { min-height: 560px; }
-  /* on a phone the trees and bells move in close */
-  .tree { z-index: 1; bottom: auto; top: calc(var(--me-top) + var(--me-h) * .5); height: calc(var(--me-h) * .285); }
-    .tree { left: calc(50% + var(--me-h) * .215); }
+  /* on a phone the bells move in close */
   .bells { z-index: 1; top: calc(var(--me-top) + var(--me-h) * .03); padding: 0; width: calc(var(--me-h) * .15); }
   .bells::before { top: calc(var(--me-top) * -.5); -webkit-mask: linear-gradient(#0000, #000 60%); mask: linear-gradient(#0000, #000 60%); }
   .bells-left { right: calc(50% + var(--me-h) * .2); }
