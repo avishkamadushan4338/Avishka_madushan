@@ -40,6 +40,18 @@
     });
   });
 
+  /* ── Pause or play all animation; the choice is remembered ── */
+  var pause = $('.pause'), still = false;
+  try { still = localStorage.getItem('am-motion') === 'off'; } catch (e) {}
+  if (MOTION || still) {
+    pause.hidden = false;
+    pause.textContent = still ? 'Play animation' : 'Pause animation';
+    pause.addEventListener('click', function () {
+      try { localStorage.setItem('am-motion', still ? 'on' : 'off'); } catch (e) { return; }
+      location.reload();
+    });
+  }
+
   if (!MOTION) {
     $$('.path li').forEach(function (li) { li.classList.add('lit'); });
     return;
@@ -72,7 +84,7 @@
   function turn(x) { return x.toFixed(2) + 'deg'; }
   function px(x) { return x.toFixed(1) + 'px'; }
 
-  var vw, vh, wide, deck, orbiting, phone;
+  var vw, vh, rem, wide, deck, orbiting, phone;
   function measure() {
     vw = root.clientWidth;
     vh = window.innerHeight;
@@ -80,7 +92,8 @@
     /* these match the media queries in css/site.css */
     deck = wide && vh >= 740;
     orbiting = wide && vh >= 600;
-    phone = vw <= 760 || vw <= vh;
+    phone = vw <= 760 || vh <= 560 || vw <= vh;
+    rem = parseFloat(getComputedStyle(root).fontSize);
   }
 
   /* scroll values are eased a little, so scenes glide instead of stepping */
@@ -193,7 +206,7 @@
     var scroll = part(-rect.top, vh * 0.1, rect.height - vh * 1.15) * (items.length - 1);
     /* rest on each service, then turn quickly to the next */
     var whole = Math.floor(scroll), spin = ease('spin', whole + inOut(part(scroll - whole, 0.3, 0.9)), dt);
-    var radius = Math.min(vw * 0.36, 620), current = Math.round(spin);
+    var radius = Math.min(vw * 0.36, 38.75 * rem), current = Math.round(spin);
     items.forEach(function (li, i) {
       var a = (i - spin) * step + (1 - enter) * 2.4, f = 0.5 + 0.5 * cos(a);
       var s = mix(0.42, 1.12, f) * mix(0.5, 1, enter);
