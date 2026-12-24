@@ -87,7 +87,7 @@
   var eased = {};
   function ease(key, target, dt) {
     if (eased[key] === undefined) eased[key] = target;
-    eased[key] += (target - eased[key]) * (1 - Math.exp(-dt * 9));
+    eased[key] += (target - eased[key]) * (1 - Math.exp(-dt * 14));
     if (Math.abs(target - eased[key]) < 0.0004) eased[key] = target;
     return eased[key];
   }
@@ -102,14 +102,14 @@
   }
 
   /* ── Scene 1: the portrait walks from the hero to the introduction ── */
-  var opening = $('.opening'), me = $('.me'), photo = $('.me-photo'), light = $('.me-light'), glow = $('.me-glow');
+  var opening = $('.opening'), me = $('.me'), photo = $('.me-photo'), light = $$('.me-light'), glow = $('.me-glow');
   var name = $('.name'), intro = [$('.hero-intro'), $('.hero-actions')];
-  var city = $('.city'), cityShade = $('.city-shade'), bells = $$('.bells'), swing = 0, lastTop = 0;
+  var city = $('.city'), cityDim = $('.city-dim'), bells = $$('.bells'), swing = 0, lastTop = 0;
   /* scrolling drives down the snowy street */
   function drawCity(t, dt, top, k, mx, my) {
     var a = out(part(t, 0, 2.6)), away = Math.min(1, k * 1.9);
     city.style.transform = 'translate3d(' + px(mx * -14) + ',' + px(my * -6) + ',0) scale(' + (mix(1.22, 1.02, a) + k * 0.55 + sin(t * 0.25) * 0.008).toFixed(4) + ')';
-    cityShade.style.setProperty('--dim', mix(0.9, k * 0.72, a).toFixed(3));
+    cityDim.style.opacity = mix(0.9, k * 0.72, a).toFixed(3);
     /* bells swing on their ribbons, harder when the page moves */
     swing += (Math.min(9, Math.abs(top - lastTop) * 0.3) - swing) * Math.min(1, dt * 2.4);
     lastTop = top;
@@ -131,16 +131,15 @@
     me.style.transform = 'translate3d(' + px(k * vw * 0.255 - mx * 9) + ',' + px((1 - a) * vh * 0.34) + ',0) scale(' + (mix(0.9, 1, a) + sin(p * Math.PI) * 0.06).toFixed(4) + ')';
     me.style.opacity = part(t, 0.2, 0.9);
     var breath = 'scaleY(' + (1 + sin(t * 1.4) * 0.0022).toFixed(5) + ')';
-    photo.style.transformOrigin = light.style.transformOrigin = '50% 100%';
-    photo.style.transform = light.style.transform = breath;
+    photo.style.transform = breath;
+    light.forEach(function (el) { el.style.transform = breath; });
     glow.style.transform = 'scale(' + (1 + sin(t * 0.8) * 0.03).toFixed(4) + ')';
 
     name.classList.toggle('in', t > 1.1);
     var gone = phone ? 0 : part(-rect.top, vh * 0.03, vh * 0.3);
     if (!phone) {
       name.style.opacity = 1 - gone;
-      name.style.letterSpacing = (-0.02 + gone * 0.12).toFixed(3) + 'em';
-      name.style.translate = '0 ' + px(gone < 1 ? Math.max(0, -rect.top) : 0);
+      name.style.transform = 'translateY(-50%) scale(' + (1 + gone * 0.1).toFixed(4) + ')';
     }
     intro.forEach(function (el, i) {
       var k2 = out(part(t, 1.5 + i * 0.15, 2.6 + i * 0.15));
@@ -317,7 +316,8 @@
 
     return {
       resize: function () {
-        var ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+        /* soft flakes need no more than about two million pixels, whatever the screen */
+        var ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2.1e6 / (vw * vh))) * detail;
         canvas.width = Math.round(vw * ratio);
         canvas.height = Math.round(vh * ratio);
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -329,9 +329,23 @@
         /* flakes drift past a little as the page moves */
         gl.uniform1f(at.sc, window.scrollY / vh * 0.9);
         gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.drawArrays(gl.POINTS, 0, count);
+        gl.drawArrays(gl.POINTS, 0, Math.round(count * detail));
       }
     };
+  }
+
+  /* ── Keeps scrolling smooth: when frames arrive late, the snow gets simpler, then the light effects rest ── */
+  var detail = 1, frames = 0, spent = 0;
+  function watch(ms) {
+    if (detail < 0.4 || clock < 3 || ms > 250) return;
+    spent += ms;
+    if (++frames < 45) return;
+    if (spent / frames > 24) {
+      detail = detail === 1 ? 0.6 : 0.36;
+      root.classList.toggle('calm', detail < 0.4);
+      if (snow) snow.resize();
+    }
+    frames = spent = 0;
   }
 
   /* ── One loop draws whatever is on screen; browsers pause it in hidden tabs ── */
@@ -352,9 +366,11 @@
   var clock = 0, before;
   function loop(now) {
     var dt = Math.min((now - (before === undefined ? now : before)) / 1000, 0.1);
+    var late = before === undefined ? 0 : now - before;
     before = now;
     clock += dt;
-    if (!$('dialog[open]')) draw(clock, dt);
+    /* the page rests while a dialog or the greeting is in front of it */
+    if (!$('dialog[open]') && !(clock > 3 && $('.xmas'))) { watch(late); draw(clock, dt); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
