@@ -40,18 +40,6 @@
     });
   });
 
-  /* ── Pause or play all animation; the choice is remembered ── */
-  var pause = $('.pause'), still = false;
-  try { still = localStorage.getItem('am-motion') === 'off'; } catch (e) {}
-  if (MOTION || still) {
-    pause.hidden = false;
-    pause.textContent = still ? 'Play animation' : 'Pause animation';
-    pause.addEventListener('click', function () {
-      try { localStorage.setItem('am-motion', still ? 'on' : 'off'); } catch (e) { return; }
-      location.reload();
-    });
-  }
-
   if (!MOTION) {
     $$('.path li').forEach(function (li) { li.classList.add('lit'); });
     return;
