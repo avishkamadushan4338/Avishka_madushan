@@ -101,8 +101,8 @@
     }, { passive: true });
   }
 
-  /* ── Scene 1: the glass box, from the hero to the introduction ── */
-  var opening = $('.opening'), box = $('.box'), person = $('.box-person'), shade = $('.box-shade'), front = $('.box-front');
+  /* ── Scene 1: the portrait walks from the hero to the introduction ── */
+  var opening = $('.opening'), me = $('.me'), photo = $('.me-photo'), light = $('.me-light'), glow = $('.me-glow');
   var name = $('.name'), intro = [$('.hero-intro'), $('.hero-actions')];
   var city = $('.city'), cityShade = $('.city-shade'), trees = $$('.tree'), bells = $$('.bells'), swing = 0, lastTop = 0;
   /* scrolling drives down the snowy street, past the trees */
@@ -125,23 +125,20 @@
     });
   }
 
-  function drawBox(t, dt) {
+  function drawMe(t, dt) {
     var rect = opening.getBoundingClientRect();
     if (rect.bottom < 0) return;
-    var p = ease('box', phone ? 0 : part(-rect.top, vh * 0.08, vh * 0.92), dt), k = inOut(p);
-    var a = out(part(t, 0, 1.7)), rise = out(part(t, 0.45, 2));
+    var p = ease('me', phone ? 0 : part(-rect.top, vh * 0.08, vh * 0.92), dt), k = inOut(p);
+    var a = out(part(t, 0.2, 2.2));
     var mx = ease('mx', pointer.x, dt * 0.45), my = ease('my', pointer.y, dt * 0.45);
     drawCity(t, dt, rect.top, k, mx, my);
-    var ry = mx * 5 + sin(t * 0.6) * 1.6 - k * 13 + sin(p * Math.PI) * -16;
-    box.style.transform = 'translate3d(' + px(k * vw * 0.255) + ',' + px((1 - a) * vh * 0.7 - sin(p * Math.PI) * vh * 0.03) + ',0) rotateY(' + turn(ry) +
-      ') rotateX(' + turn((1 - a) * 26 - my * 2.5) + ') scale(' + mix(0.82, 1, a).toFixed(4) + ')';
-    /* the person stands between the back wall and the front frame */
-    var shift = ry * 0.45;
-    person.style.transform = 'translate3d(' + px(shift) + ',' + px((1 - rise) * vh * 0.62 + sin(t * 1.4) * 1.2) + ',0)';
-    person.style.clipPath = 'inset(0 0 ' + ((1 - rise) * 78).toFixed(1) + '% 0)';
-    shade.style.transform = 'translate3d(' + px(-shift * 1.6) + ',' + px((1 - rise) * vh * 0.62 - 6) + ',0)';
-    shade.style.opacity = 0.62 * rise;
-    front.style.transform = 'translateZ(0.1px)';
+    /* nearer than the city, so the photo moves more; it steps forward while it crosses the street */
+    me.style.transform = 'translate3d(' + px(k * vw * 0.255 - mx * 9) + ',' + px((1 - a) * vh * 0.34) + ',0) scale(' + (mix(0.9, 1, a) + sin(p * Math.PI) * 0.06).toFixed(4) + ')';
+    me.style.opacity = part(t, 0.2, 0.9);
+    var breath = 'scaleY(' + (1 + sin(t * 1.4) * 0.0022).toFixed(5) + ')';
+    photo.style.transformOrigin = light.style.transformOrigin = '50% 100%';
+    photo.style.transform = light.style.transform = breath;
+    glow.style.transform = 'scale(' + (1 + sin(t * 0.8) * 0.03).toFixed(4) + ')';
 
     name.classList.toggle('in', t > 1.1);
     var gone = phone ? 0 : part(-rect.top, vh * 0.03, vh * 0.3);
@@ -178,7 +175,8 @@
       var side = wide ? 1 - i : i % 2 ? -1 : 1;
       card.style.transform = 'translate3d(' + px((1 - k) * side * -vw * 0.05) + ',' + px((1 - k) * vh * (wide ? 0.75 : 0.22)) + ',' + px((1 - k) * -420) + ') rotateY(' +
         turn((1 - k) * (wide ? -95 : side * -38) + (wide ? side * 3 + sin(t * 1.1 + i * 0.8) * 2.4 + pointer.x * 2 : sin(t + i) * 1.4)) + ') rotateX(' + turn((1 - k) * 34) + ')';
-      arts[i].style.transform = 'translate3d(' + px(sin(t * 1.3 + i) * 4) + ',' + px(sin(t * 1.7 + i) * 6) + ',' + px(pop * 90) + ') scale(' + mix(0.72, 1, pop).toFixed(3) +
+      card.style.setProperty('--lie', out(part(pop, 0.25, 1)).toFixed(3));
+      arts[i].style.transform = 'translate3d(' + px(sin(t * 1.3 + i) * 4) + ',' + px(sin(t * 1.7 + i) * 6) + ',' + px(mix(48, 90, pop)) + ') scale(' + mix(0.72, 1, pop).toFixed(3) +
         ') rotateY(' + turn(sin(t * 1.4 + i) * 7) + ') rotateZ(' + turn(i === 1 ? sin(t * 2.2) * 3 : 0) + ')';
     });
   }
@@ -335,7 +333,7 @@
   window.addEventListener('resize', function () { measure(); if (snow) snow.resize(); });
 
   function draw(t, dt) {
-    drawBox(t, dt);
+    drawMe(t, dt);
     drawCards(t, dt);
     drawOrbit(t, dt);
     drawKeys(t, dt);

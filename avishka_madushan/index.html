@@ -149,7 +149,7 @@
 
 <main id="main-content">
 
-	<!-- One glass box is shared by the hero and the introduction: it travels between them while you scroll -->
+	<!-- One portrait is shared by the hero and the introduction: it travels between them while you scroll -->
 	<div class="opening">
 		<div class="stage" aria-hidden="true">
 			<div class="city">
@@ -163,13 +163,10 @@
 			<span class="tree tree-right"><img src="images/site/tree.webp" alt="" width="419" height="840"></span>
 			<span class="bells bells-left"><img src="images/site/bells.webp" alt="" width="420" height="394"></span>
 			<span class="bells bells-right"><img src="images/site/bells.webp" alt="" width="420" height="394"></span>
-			<div class="box">
-				<img class="box-back" src="images/site/box.webp" alt="" width="1024" height="1536">
-				<span class="box-light"></span>
-				<span class="box-shade"></span>
-				<img class="box-person" src="images/site/avishka.webp" alt="" width="730" height="1058">
-				<img class="box-front" src="images/site/box-front.webp" alt="" width="1024" height="1536">
-				<span class="box-light box-light-front"></span>
+			<div class="me">
+				<span class="me-glow"></span>
+				<img class="me-photo" src="images/site/avishka.webp" alt="" width="900" height="1304">
+				<span class="me-light"></span>
 			</div>
 		</div>
 
@@ -206,7 +203,8 @@
 			</div>
 			<div class="cards">
 				<article class="card" data-type="group web mobile">
-					<div class="card-art"><span class="art"><img src="images/site/lak.webp" alt="" width="620" height="554" loading="lazy"><img class="shine" src="images/site/lak.webp" alt="" width="620" height="554" loading="lazy"></span><img class="cross" src="images/site/cross.webp" alt="" width="187" height="192" loading="lazy"></div>
+					<span class="card-snow" aria-hidden="true"></span>
+					<div class="card-art"><span class="art"><img src="images/site/lak.webp" alt="" width="620" height="554" loading="lazy"><img class="shine" src="images/site/lak.webp" alt="" width="620" height="554" loading="lazy"></span><img class="cross" src="images/site/cross.webp" alt="" width="187" height="199" loading="lazy"></div>
 					<h3>Lakwedha</h3>
 					<p>A digital Ayurvedic doctor-channeling platform connecting patients with government-verified practitioners, built across a Flutter app, a Node.js API and two web portals.</p>
 					<p class="soft">Flutter, React, Next.js, Node.js, Express, MongoDB, JWT</p>
@@ -214,6 +212,7 @@
 					<button type="button" class="btn" data-open="case-ravana" aria-label="Open case study: Lakwedha">Open case study</button>
 				</article>
 				<article class="card" data-type="individual web mobile">
+					<span class="card-snow" aria-hidden="true"></span>
 					<div class="card-art"><span class="art"><img src="images/site/robot.webp" alt="" width="469" height="620" loading="lazy"><img class="shine" src="images/site/robot.webp" alt="" width="469" height="620" loading="lazy"></span></div>
 					<h3>Mathify</h3>
 					<p>A gamified cross-platform maths app that builds multiplication fluency in kids through adaptive lessons, achievements and rankings.</p>
@@ -222,6 +221,7 @@
 					<button type="button" class="btn" data-open="case-mathgenios" aria-label="Open case study: Mathify">Open case study</button>
 				</article>
 				<article class="card" data-type="individual web">
+					<span class="card-snow" aria-hidden="true"></span>
 					<div class="card-art"><span class="art"><img src="images/site/web.webp" alt="" width="584" height="599" loading="lazy"><img class="shine" src="images/site/web.webp" alt="" width="584" height="599" loading="lazy"></span></div>
 					<h3>This portfolio</h3>
 					<p>The website you are on, designed and built from scratch.</p>
