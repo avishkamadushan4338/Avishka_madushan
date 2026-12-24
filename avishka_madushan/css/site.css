@@ -85,6 +85,9 @@ html:not(.winter) #snow, html:not(.motion) #snow { display: none; }
 .road-1 { background-image: url(../images/site/road-1.webp); }
 .road-2 { background-image: url(../images/site/road-2.webp); }
 .road-3 { background-image: url(../images/site/road-3.webp); }
+.plaza .road-1 { background-image: url(../images/site/plaza-light-1.webp); }
+.plaza .road-2 { background-image: url(../images/site/plaza-light-2.webp); }
+.plaza .road-3 { background-image: url(../images/site/plaza-light-3.webp); }
 .motion .fan img { animation: turn 5s linear infinite paused; }
 .motion .fan-2 img { animation-duration: 6.4s; animation-direction: reverse; }
 .motion .road { animation: pulse 4.2s linear infinite paused; }
@@ -237,9 +240,6 @@ html:not(.winter) .pine { display: none; }
 .plaza { position: absolute; inset: 0; overflow: clip; perspective: 1400px; }
 .plaza-city { position: absolute; left: 50%; bottom: calc(var(--pb) * -1); width: var(--pw); aspect-ratio: 3/2; translate: -50% 0; transform-origin: 50% 60%; will-change: transform; -webkit-mask: linear-gradient(#0000, #000 24%); mask: linear-gradient(#0000, #000 24%); }
 .plaza-city > img { width: 100%; height: 100%; }
-.plaza-light { position: absolute; inset: 0; background: url(../images/site/plaza-light.webp) 0 0 / 100% 100% no-repeat; opacity: 0; }
-.motion .plaza-light { opacity: 1; -webkit-mask: linear-gradient(#0000 40%, #000 50%, #0000 60%) 0 0 / 100% 300%; mask: linear-gradient(#0000 40%, #000 50%, #0000 60%) 0 0 / 100% 300%; animation: run 4.2s linear infinite paused; }
-.motion .live .plaza-light { animation-play-state: running; }
 :is(.fan-l1, .fan-l2, .fan-l3) { left: 7.03%; width: 5.6%; transform: scaleY(1.093); }
 :is(.fan-r1, .fan-r2, .fan-r3) { left: 85.68%; width: 4.557%; transform: scaleY(1.314); }
 .fan-l1 { top: 5.27%; } .fan-l2 { top: 15.23%; } .fan-l3 { top: 25.49%; }
