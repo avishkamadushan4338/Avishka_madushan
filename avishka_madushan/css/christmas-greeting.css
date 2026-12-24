@@ -1,0 +1,123 @@
+/* Christmas greeting popup. Loaded by js/christmas-greeting.js on 25 December 2026 only. */
+@font-face {
+  font-family: 'Mea Culpa';
+  src: url('../fonts/mea-culpa/mea-culpa-greeting.woff2') format('woff2');
+  font-display: block;
+}
+
+html.xmas-open { overflow: hidden; }
+
+.xmas {
+  position: fixed;
+  inset: 0;
+  z-index: 99997; /* above the navigation, below the custom cursor */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 10, 34, .78);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.xmas.xmas-in { opacity: 1; }
+
+.xmas-card {
+  position: relative;
+  width: min(1030px, calc(100vw - 48px), calc((100vh - 48px) * 1.609));
+  aspect-ratio: 1030 / 640;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #050A22;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .8), 0 0 0 1.5px rgba(255, 196, 77, .53);
+  transform: perspective(1400px) translateY(90px) rotateX(14deg) scale(.94);
+  transition: transform .9s cubic-bezier(.16, 1, .3, 1);
+}
+.xmas-card:focus { outline: none; }
+.xmas-in .xmas-card { transform: none; }
+.xmas-plain .xmas-card { background: #050A22 url('../images/christmas/sky.webp') 85% 0 / cover; }
+.xmas-plain .xmas-scene { display: none; }
+
+.xmas-scene,
+.xmas-writing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.xmas-card::after { /* keeps the message readable over the village */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(5, 10, 34, 0) 50%, rgba(5, 10, 34, .72));
+}
+.xmas-writing { z-index: 1; overflow: visible; }
+
+/* read by screen readers; sighted visitors see it being written */
+.xmas-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.xmas-message {
+  position: absolute;
+  z-index: 1;
+  top: 66.5%;
+  left: 20px;
+  right: 20px;
+  text-align: center;
+  opacity: 0;
+}
+.xmas-message p {
+  max-width: 24em;
+  margin: 0 auto;
+  color: #fff;
+  font: 400 clamp(18px, 2.2vw, 24px)/1.42 'IBM Plex Sans', Arial, sans-serif;
+}
+.xmas-message .xmas-sign {
+  padding-top: .15em;
+  color: #FFC44D;
+  font: 400 clamp(36px, 4.4vw, 50px)/1.15 'Mea Culpa', cursive;
+}
+
+.xmas-close {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 50%;
+  background: rgba(5, 10, 34, .7);
+  cursor: pointer;
+}
+.xmas-close:hover { background: #050A22; border-color: #FFC44D; }
+.xmas-close:focus { outline: none; }
+.xmas-close:focus-visible { outline: 3px solid #FFC44D; outline-offset: 3px; }
+.xmas-close svg { width: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+
+/* the same breakpoint as PHONE in js/christmas-greeting.js */
+@media (max-width: 760px) and (orientation: portrait) {
+  .xmas-card {
+    width: min(440px, calc(100vw - 32px), calc((100vh - 48px) * .5967));
+    aspect-ratio: 358 / 600;
+    border-radius: 26px;
+  }
+  .xmas-message { top: 70.5%; left: 14px; right: 14px; }
+}
+
+/* low, wide screens such as a phone held sideways */
+@media (max-height: 520px) and (orientation: landscape) {
+  .xmas-message { top: 61%; }
+  .xmas-message p { max-width: none; line-height: 1.3; }
+  .xmas-message .xmas-sign { padding-top: 0; font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas, .xmas-card { transition: none; }
+}
