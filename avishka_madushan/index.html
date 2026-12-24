@@ -1,26 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="winter">
 
 <head>
 	<!-- ═══ PRIMARY SEO ═══ -->
 	<title>Avishka Madushan | IT Student &amp; Software Developer Portfolio – Sri Lanka</title>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover">
-	<!-- Apply saved theme before first paint to avoid a flash of the wrong theme -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<!-- "motion" switches on the scroll scenes; without it the page is a plain, complete layout -->
 	<script>
-	(function () {
-		try {
-			if (localStorage.getItem('am-theme') === 'light') {
-				document.documentElement.setAttribute('data-theme', 'light');
-			}
-		} catch (e) {}
-	})();
+	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
 	</script>
 	<meta name="description" content="Avishka Madushan – IT student and software developer from Sri Lanka. BSc Computer Science undergraduate at IIT, skilled in web development, Java, Python, and mobile apps. Browse projects, skills, and blog.">
 	<meta name="keywords" content="Avishka Madushan, IT Student, Software Developer Portfolio, Web Developer Sri Lanka, Programming Projects, Sri Lanka IT Student, Computer Science Student, IIT Sri Lanka, Java Developer, Python Developer, Web Design Portfolio, Undergraduate Developer">
 	<meta name="author" content="Avishka Madushan">
 	<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-	<meta name="theme-color" content="#020B09">
+	<meta name="theme-color" content="#050A22">
 	<link rel="canonical" href="https://www.avishkamadushan.lk/">
 
 	<!-- ═══ OPEN GRAPH (Facebook / LinkedIn) ═══ -->
@@ -115,1290 +109,417 @@
 	<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
-	<!-- ═══ PERFORMANCE: preconnect third-party origins ═══ -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="preconnect" href="https://cdn.jsdelivr.net">
-	<!-- Type system: IBM Plex Sans (headings/body) · IBM Plex Mono (tags, dates, meta) — one coherent
-	     technical superfamily instead of unrelated fonts stitched together; reads as engineering, not
-	     marketing-site polish. Poppins kept, weights trimmed, solely to pin the splash screen unchanged. -->
-	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@300;400;900&display=swap" rel="stylesheet">
-
-	<link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-	<link rel="stylesheet" href="css/animate.css">
-
-	<link rel="stylesheet" href="css/owl.carousel.min.css">
-	<link rel="stylesheet" href="css/owl.theme.default.min.css">
-	<link rel="stylesheet" href="css/magnific-popup.css">
-
-	<link rel="stylesheet" href="css/aos.css">
-
-	<link rel="stylesheet" href="css/ionicons.min.css">
-
-	<link rel="stylesheet" href="css/icomoon.css">
-	<link rel="stylesheet" href="css/style.css">
-
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-	<link rel="stylesheet" href="css/premium.css?v=20260824">
-	<!-- Hero section: standalone module, replaces the old owl-carousel hero -->
-	<link rel="stylesheet" href="css/hero.css?v=20260831">
-	<!-- Responsive overrides: fluid typography, dark mode, accessibility, touch targets -->
-	<link rel="stylesheet" href="css/responsive.css">
-	<!-- Opt-in light theme, activated via [data-theme="light"] -->
-	<link rel="stylesheet" href="css/theme-light.css?v=20260824">
-
+	<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="images/site/avishka.webp" as="image">
+	<link rel="stylesheet" href="css/site.css">
 </head>
 
-<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<canvas id="snow" aria-hidden="true"></canvas>
 
-<!-- ════ SPLASH SCREEN ════ -->
-<div id="splash-screen">
-  <canvas id="splash-particles"></canvas>
-  <div class="splash-content">
-    <div class="splash-logo">Avishka<span>.</span></div>
-    <div class="splash-name">Madushan</div>
-    <div class="splash-tagline">Undergraduate &nbsp;·&nbsp; Full Stack Developer &nbsp;·&nbsp; Creative Coder</div>
-    <div class="splash-progress-wrap">
-      <div class="splash-progress-bar" id="splash-bar"></div>
-    </div>
-    <span class="splash-hint">Loading experience&hellip;</span>
-  </div>
-</div>
-
-<header role="banner">
-<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar" aria-label="Main navigation">
-		<div class="container">
-			<a class="navbar-brand" href="index.html">Avishka Madushan</a>
-			<button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse"
-				data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="oi oi-menu"></span> Menu
-			</button>
-
-			<button type="button" id="theme-toggle" class="theme-toggle-btn" aria-pressed="false" aria-label="Switch to light theme">
-				<i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
-			</button>
-
-			<div class="collapse navbar-collapse" id="ftco-nav">
-				<ul class="navbar-nav nav ml-auto">
-					<li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
-					<li class="nav-item"><a href="#blog-section" class="nav-link"><span>My Blog</span></a></li>
-					<li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-					<li class="nav-item"><a href="#resume-section" class="nav-link"><span>Education</span></a></li>
-					<li class="nav-item"><a href="#services-section" class="nav-link"><span>Services</span></a></li>
-					<li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
-					<li class="nav-item"><a href="#projects-section" class="nav-link"><span>Projects</span></a></li>
-					<li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-				</ul>
-			</div>
+<header class="top">
+	<nav aria-label="Main navigation">
+		<button type="button" class="menu-open" aria-haspopup="dialog">Menu</button>
+		<div class="top-links">
+			<a href="#about-section">About</a>
+			<a href="#projects-section">Projects</a>
+			<a href="#services-section">Services</a>
+			<a href="#skills-section">Skills</a>
+			<a href="#resume-section">Education</a>
+			<a href="#blog-section">Blog</a>
 		</div>
+		<a class="btn" href="#contact-section">Hire me</a>
 	</nav>
 </header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+	<button type="button" class="reader-close" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+	<nav aria-label="Menu">
+		<a href="#home-section">Home</a>
+		<a href="#about-section">About</a>
+		<a href="#projects-section">Projects</a>
+		<a href="#services-section">Services</a>
+		<a href="#skills-section">Skills</a>
+		<a href="#resume-section">Education</a>
+		<a href="#blog-section">Blog</a>
+		<a href="#contact-section">Contact</a>
+	</nav>
+</dialog>
+
 <main id="main-content">
-	<section id="home-section" class="hero-2030" aria-label="Home – Avishka Madushan, IT Student and Web Developer">
-		<div class="hero-2030__bg" aria-hidden="true">
-			<div class="hero-2030__mesh"></div>
-			<div class="hero-2030__photo" style="background-image:url(images/about.webp);"></div>
-			<div class="hero-2030__scrim"></div>
-			<div class="hero-2030__text-scrim"></div>
+
+	<!-- One glass box is shared by the hero and the introduction: it travels between them while you scroll -->
+	<div class="opening">
+		<div class="stage" aria-hidden="true">
+			<div class="city">
+				<img src="images/site/city.webp" alt="" width="1536" height="1024">
+				<span class="fan fan-1"><img src="images/site/fan-1.webp" alt="" width="240" height="240"></span>
+				<span class="fan fan-2"><img src="images/site/fan-2.webp" alt="" width="240" height="240"></span>
+				<span class="city-road"></span>
+			</div>
+			<span class="city-shade"></span>
+			<span class="tree tree-left"><img src="images/site/tree.webp" alt="" width="419" height="840"></span>
+			<span class="tree tree-right"><img src="images/site/tree.webp" alt="" width="419" height="840"></span>
+			<span class="bells bells-left"><img src="images/site/bells.webp" alt="" width="420" height="394"></span>
+			<span class="bells bells-right"><img src="images/site/bells.webp" alt="" width="420" height="394"></span>
+			<div class="box">
+				<img class="box-back" src="images/site/box.webp" alt="" width="1024" height="1536">
+				<span class="box-light"></span>
+				<span class="box-shade"></span>
+				<img class="box-person" src="images/site/avishka.webp" alt="" width="730" height="1058">
+				<img class="box-front" src="images/site/box-front.webp" alt="" width="1024" height="1536">
+				<span class="box-light box-light-front"></span>
+			</div>
 		</div>
 
-		<div class="container hero-2030__container">
-			<div class="hero-2030__text ftco-animate">
-				<span class="hero-2030__eyebrow">Hello, I&rsquo;m</span>
+		<section class="hero" id="home-section" aria-label="Avishka Madushan, full stack developer">
+			<h1 class="name"><span class="w"><i>Avishka</i></span> <span class="w"><i>Madushan</i></span></h1>
+			<p class="hero-intro">Full stack developer building web apps, mobile apps and complete systems from Sri Lanka.</p>
+			<div class="hero-actions">
+				<a class="btn" href="#projects-section">See my projects</a>
+				<a class="btn quiet" href="cv/W.G.Avishka_Madushan.pdf" download>Download CV</a>
+			</div>
+		</section>
 
-				<h1 class="hero-2030__name">Avishka<br><span>Madushan</span></h1>
+		<section class="about" id="about-section" aria-labelledby="about-title">
+			<div class="about-text">
+				<h2 id="about-title" class="h-m reveal"><span class="w"><i>I</i></span> <span class="w"><i>build</i></span> <span class="w"><i>meaningful</i></span> <span class="w"><i>software</i></span> <span class="w"><i>and</i></span> <span class="w"><i>turn</i></span> <span class="w"><i>ideas</i></span> <span class="w"><i>into</i></span> <span class="w"><i>impact.</i></span></h2>
+				<p class="lead rise">I’m a Computer Science undergraduate and full stack developer focused on scalable, user-centered digital products. From modern web applications and Flutter apps to robust REST APIs, I enjoy turning complex problems into clean, practical solutions.</p>
+				<p class="lead rise">I’m focused right now on Flutter, React and Next.js, Node.js, MongoDB and system design. I have shipped 3 projects with 10 technologies.</p>
+				<p class="actions rise"><a class="btn" href="cv/W.G.Avishka_Madushan.pdf" download>Download CV</a><a class="btn quiet" href="#contact-section">Let’s talk</a></p>
+			</div>
+		</section>
+	</div>
 
-				<p class="hero-2030__role">
-					<span class="hero-2030__role-prefix">A</span>
-					<span class="hero-2030__role-rotator">
-						<span class="hero-2030__role-word is-active" id="hero-role-word">Full Stack Developer</span>
-					</span>
-				</p>
-
-				<div class="hero-2030__cta">
-					<a href="https://www.linkedin.com/in/avishka-madushan-2a5027353/" target="_blank" rel="me noopener noreferrer" class="btn btn-primary py-3 px-4">Hire me</a>
-					<a href="https://github.com/avishkamadushan4338" target="_blank" rel="me noopener noreferrer" class="btn btn-white btn-outline-white py-3 px-4">My works</a>
+	<section class="projects" id="projects-section" aria-labelledby="projects-title">
+		<div class="pin">
+			<div class="projects-head">
+				<h2 id="projects-title" class="h-l reveal"><span class="w"><i>Selected</i></span> <span class="w"><i>projects</i></span></h2>
+				<div class="filters" role="group" aria-label="Filter projects">
+					<button type="button" data-filter="all" aria-pressed="true">All</button>
+					<button type="button" data-filter="group" aria-pressed="false">Group</button>
+					<button type="button" data-filter="individual" aria-pressed="false">Individual</button>
+					<button type="button" data-filter="web" aria-pressed="false">Web</button>
+					<button type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
 				</div>
+			</div>
+			<div class="cards">
+				<article class="card" data-type="group web mobile">
+					<div class="card-art"><span class="art"><img src="images/site/lak.webp" alt="" width="620" height="554" loading="lazy"><img class="shine" src="images/site/lak.webp" alt="" width="620" height="554" loading="lazy"></span><img class="cross" src="images/site/cross.webp" alt="" width="187" height="192" loading="lazy"></div>
+					<h3>Lakwedha</h3>
+					<p>A digital Ayurvedic doctor-channeling platform connecting patients with government-verified practitioners, built across a Flutter app, a Node.js API and two web portals.</p>
+					<p class="soft">Flutter, React, Next.js, Node.js, Express, MongoDB, JWT</p>
+					<p class="soft">Group project, September 2025 to April 2026</p>
+					<button type="button" class="btn" data-open="case-ravana" aria-label="Open case study: Lakwedha">Open case study</button>
+				</article>
+				<article class="card" data-type="individual web mobile">
+					<div class="card-art"><span class="art"><img src="images/site/robot.webp" alt="" width="469" height="620" loading="lazy"><img class="shine" src="images/site/robot.webp" alt="" width="469" height="620" loading="lazy"></span></div>
+					<h3>Mathify</h3>
+					<p>A gamified cross-platform maths app that builds multiplication fluency in kids through adaptive lessons, achievements and rankings.</p>
+					<p class="soft">Flutter, Dart, Node.js, MongoDB</p>
+					<p class="soft">Individual project, February to July 2026</p>
+					<button type="button" class="btn" data-open="case-mathgenios" aria-label="Open case study: Mathify">Open case study</button>
+				</article>
+				<article class="card" data-type="individual web">
+					<div class="card-art"><span class="art"><img src="images/site/web.webp" alt="" width="584" height="599" loading="lazy"><img class="shine" src="images/site/web.webp" alt="" width="584" height="599" loading="lazy"></span></div>
+					<h3>This portfolio</h3>
+					<p>The website you are on, designed and built from scratch.</p>
+					<p class="soft">HTML, CSS, JavaScript</p>
+					<p class="soft">Individual project, January to February 2026</p>
+					<button type="button" class="btn" data-open="case-portfolio" aria-label="Open case study: This portfolio">Open case study</button>
+				</article>
+			</div>
+		</div>
+	</section>
 
-				<ul class="ftco-footer-social hero-2030__social list-unstyled">
-					<li><a href="https://www.facebook.com/share/1EXFtjEHPi/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><span class="icon-facebook"></span></a></li>
-					<li><a href="https://www.instagram.com/_avishka_madushan?igsh=MWVnM215aHkxNXJuZw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span class="icon-instagram"></span></a></li>
-					<li><a href="https://www.linkedin.com/in/avishka-madushan-2a5027353/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn"><span class="icon-linkedin"></span></a></li>
-					<li><a href="https://github.com/avishkamadushan4338" target="_blank" rel="me noopener noreferrer" aria-label="GitHub"><span class="icon-github"></span></a></li>
+	<section class="services" id="services-section" aria-labelledby="services-title">
+		<div class="pin">
+			<img class="pine" src="images/site/pine.webp" alt="" width="1000" height="667" loading="lazy">
+			<h2 id="services-title" class="h-l reveal"><span class="w"><i>What</i></span> <span class="w"><i>I</i></span> <span class="w"><i>can</i></span> <span class="w"><i>do</i></span></h2>
+			<ul class="orbit">
+				<li>
+					<div class="orbit-art"><span class="art"><img src="images/site/mob.webp" alt="" width="311" height="575" loading="lazy"><img class="shine" src="images/site/mob.webp" alt="" width="311" height="575" loading="lazy"></span></div>
+					<div class="orbit-text">
+						<h3>Mobile app development</h3>
+						<p>Cross-platform apps with smooth UX, from prototype to production. Flutter and React Native.</p>
+					</div>
+				</li>
+				<li>
+					<div class="orbit-art"><span class="art"><img src="images/site/cpu.webp" alt="" width="620" height="597" loading="lazy"><img class="shine" src="images/site/cpu.webp" alt="" width="620" height="597" loading="lazy"></span></div>
+					<div class="orbit-text">
+						<h3>System development</h3>
+						<p>Whole systems planned and built end to end, with one API shared by apps, portals and admin tools.</p>
+					</div>
+				</li>
+				<li>
+					<div class="orbit-art"><span class="art"><img src="images/site/web.webp" alt="" width="584" height="599" loading="lazy"><img class="shine" src="images/site/web.webp" alt="" width="584" height="599" loading="lazy"></span></div>
+					<div class="orbit-text">
+						<h3>Web development</h3>
+						<p>Responsive, accessible and fast websites built with modern front-end craft. HTML, CSS and JavaScript.</p>
+					</div>
+				</li>
+				<li>
+					<div class="orbit-art"><span class="art"><img src="images/site/srv.webp" alt="" width="463" height="590" loading="lazy"><img class="shine" src="images/site/srv.webp" alt="" width="463" height="590" loading="lazy"></span></div>
+					<div class="orbit-text">
+						<h3>Backend development</h3>
+						<p>APIs, databases and server-side logic engineered for reliability at scale. Node.js, Java, SQL and MongoDB.</p>
+					</div>
+				</li>
+				<li>
+					<div class="orbit-art"><span class="art"><img src="images/site/db.webp" alt="" width="461" height="533" loading="lazy"><img class="shine" src="images/site/db.webp" alt="" width="461" height="533" loading="lazy"></span></div>
+					<div class="orbit-text">
+						<h3>Database design</h3>
+						<p>Schema design and reliable storage with MongoDB and MySQL.</p>
+					</div>
+				</li>
+				<li>
+					<div class="orbit-art"><span class="art"><img src="images/site/ui.webp" alt="" width="506" height="521" loading="lazy"><img class="shine" src="images/site/ui.webp" alt="" width="506" height="521" loading="lazy"></span></div>
+					<div class="orbit-text">
+						<h3>UI/UX design</h3>
+						<p>Clear, accessible interfaces designed in Figma before they are built.</p>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="toolkit" id="skills-section" aria-labelledby="skills-title">
+		<h2 id="skills-title" class="h-l reveal"><span class="w"><i>My</i></span> <span class="w"><i>toolkit</i></span></h2>
+		<div class="keyboard">
+			<div class="keys">
+				<h3>Languages</h3>
+				<ul>
+					<li><span class="key"><img src="images/site/logos/python.svg" alt="" width="64" height="64" loading="lazy"></span>Python</li>
+					<li><span class="key"><img src="images/site/logos/java.svg" alt="" width="64" height="64" loading="lazy"></span>Java</li>
+					<li><span class="key"><img src="images/site/logos/javascript.svg" alt="" width="64" height="64" loading="lazy"></span>JavaScript</li>
+					<li><span class="key"><img src="images/site/logos/html5.svg" alt="" width="64" height="64" loading="lazy"></span>HTML5</li>
+					<li><span class="key"><img src="images/site/logos/css.svg" alt="" width="64" height="64" loading="lazy"></span>CSS3</li>
+					<li><span class="key"><b aria-hidden="true">SQL</b></span>SQL</li>
+				</ul>
+			</div>
+			<div class="keys">
+				<h3>Frontend</h3>
+				<ul>
+					<li><span class="key"><img src="images/site/logos/react.svg" alt="" width="64" height="64" loading="lazy"></span>React</li>
+					<li><span class="key"><img src="images/site/logos/nextdotjs.svg" alt="" width="64" height="64" loading="lazy"></span>Next.js</li>
+					<li><span class="key"><img src="images/site/logos/bootstrap.svg" alt="" width="64" height="64" loading="lazy"></span>Bootstrap</li>
+				</ul>
+			</div>
+			<div class="keys">
+				<h3>Mobile and backend</h3>
+				<ul>
+					<li><span class="key"><img src="images/site/logos/flutter.svg" alt="" width="64" height="64" loading="lazy"></span>Flutter</li>
+					<li><span class="key"><img src="images/site/logos/nodedotjs.svg" alt="" width="64" height="64" loading="lazy"></span>Node.js</li>
+					<li><span class="key"><img src="images/site/logos/express.svg" alt="" width="64" height="64" loading="lazy"></span>Express</li>
+				</ul>
+			</div>
+			<div class="keys">
+				<h3>Databases</h3>
+				<ul>
+					<li><span class="key"><img src="images/site/logos/mongodb.svg" alt="" width="64" height="64" loading="lazy"></span>MongoDB</li>
+					<li><span class="key"><img src="images/site/logos/mysql.svg" alt="" width="64" height="64" loading="lazy" class="wide"></span>MySQL</li>
+				</ul>
+			</div>
+			<div class="keys">
+				<h3>Tools</h3>
+				<ul>
+					<li><span class="key"><img src="images/site/logos/git.svg" alt="" width="64" height="64" loading="lazy"></span>Git</li>
+					<li><span class="key"><img src="images/site/logos/github.svg" alt="" width="64" height="64" loading="lazy"></span>GitHub</li>
+					<li><span class="key"><img src="images/site/logos/vscode.svg" alt="" width="64" height="64" loading="lazy"></span>VS Code</li>
+					<li><span class="key"><img src="images/site/logos/postman.svg" alt="" width="64" height="64" loading="lazy"></span>Postman</li>
+					<li><span class="key"><img src="images/site/logos/figma.svg" alt="" width="64" height="64" loading="lazy"></span>Figma</li>
 				</ul>
 			</div>
 		</div>
-
-		<button type="button" class="hero-2030__scroll-cue" aria-label="Scroll to blog section" onclick="document.getElementById('blog-section').scrollIntoView({behavior:'smooth'});">
-			<span>Scroll</span>
-			<i class="bi bi-chevron-down" aria-hidden="true"></i>
-		</button>
+		<p class="lead rise">I also work with REST APIs, object-oriented design, database design, responsive design and UI/UX design. With people, I bring team leadership, project management, problem solving, critical thinking, communication and time management.</p>
 	</section>
 
-	<script>
-	(function () {
-		var words = ['Full Stack Developer', 'Web Developer', 'Mobile Application Developer', 'Problem Solver'];
-		var el = document.getElementById('hero-role-word');
-		if (!el) return;
-		var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (reduceMotion || words.length < 2) return;
-
-		var i = 0;
-		setInterval(function () {
-			i = (i + 1) % words.length;
-			el.classList.remove('is-active');
-			setTimeout(function () {
-				el.textContent = words[i];
-				el.classList.add('is-active');
-			}, 350);
-		}, 2600);
-	})();
-	</script>
-	<section class="ftco-section" id="blog-section" aria-label="Blog">
-		<div class="container">
-			<div class="row justify-content-center pb-5">
-				<div class="col-md-12 heading-section text-center ftco-animate">
-					<h2 class="big big-2 d-none d-md-block">Blog</h2>
-					<h2 class="mb-4">My Blog</h2>
-					<p>Insights, tutorials, and tech experiences</p>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-4 ftco-animate">
-					<article class="blog-entry">
-						<div class="blog-img"
-							style="background-image:url('images/project-5.webp')"
-							role="img" aria-label="Screenshot of Avishka Madushan's portfolio website">
-							<span class="blog-img-tag">Web Development</span>
-						</div>
-						<div class="text p-4">
-							<div class="meta mb-2"><span><i class="bi bi-calendar3" aria-hidden="true"></i> Feb 2026</span><span class="meta-dot" aria-hidden="true">&middot;</span><span><i class="bi bi-clock" aria-hidden="true"></i> 4 min read</span></div>
-							<h3 class="mb-2"><a href="#" class="vlog-readmore" data-index="0">How I Built My Portfolio Website</a></h3>
-							<p>Step-by-step guide to designing and launching a modern, recruiter-friendly portfolio
-								using HTML, CSS, and JavaScript.</p>
-							<div class="sr-only">Building my own portfolio website was one of the most rewarding projects I have undertaken as a Computer Science undergraduate. This site is more than just a webpage — it is a reflection of my skills, personality, and growth as a developer. I started by planning the structure and sections I wanted to showcase: a hero introduction, blog, about me, resume, services, skills, projects, and a contact section. For the technology stack, I chose HTML5, CSS3, and JavaScript — the core web technologies I am most comfortable with, integrating Bootstrap, Owl Carousel, and AOS for animations. The Projects section features a dynamic modal system with tech stack, duration, features, and links to GitHub and live demos. The site is deployed and hosted on GitHub Pages.</div>
-							<button class="blog-readmore-link vlog-readmore" data-index="0">Read Article <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-						</div>
-					</article>
-				</div>
-				<div class="col-md-4 ftco-animate">
-					<article class="blog-entry">
-						<div class="blog-img"
-							style="background-image:url('images/image_2.webp')"
-							role="img" aria-label="Industry visit to IFS Orion City campus">
-							<span class="blog-img-tag">Career</span>
-						</div>
-						<div class="text p-4">
-							<div class="meta mb-2"><span><i class="bi bi-calendar3" aria-hidden="true"></i> March 2026</span><span class="meta-dot" aria-hidden="true">&middot;</span><span><i class="bi bi-clock" aria-hidden="true"></i> 3 min read</span></div>
-							<h3 class="mb-2"><a href="#" class="vlog-readmore" data-index="1">Industry Visit to IFS Experience</a></h3>
-							<p>Great opportunity to meet industry experts. Learned about real software development environments. Valuable experience for my future IT career. </p>
-							<div class="sr-only">I had the opportunity to participate in an Industry Visit to the IFS office located at Orion City, organized for students of the Informatics Institute of Technology as part of professional development exposure to the IT industry. During the session, I interacted with industry experts, explored the company environment, and learned about real-world software development practices, career paths, industry expectations, and the skills required to succeed in the modern IT workplace. This experience helped bridge the gap between academic learning and real industry practices as I prepare for my future career in the IT industry.</div>
-							<button class="blog-readmore-link vlog-readmore" data-index="1">Read Article <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-						</div>
-					</article>
-				</div>
-				<div class="col-md-4 ftco-animate">
-					<article class="blog-entry">
-						<div class="blog-img"
-							style="background-image:url('images/image_3.webp')"
-							role="img" aria-label="IIT Career Day 2026 – A Step Towards My Professional Journey">
-							<span class="blog-img-tag">Career</span>
-						</div>
-						<div class="text p-4">
-							<div class="meta mb-2"><span><i class="bi bi-calendar3" aria-hidden="true"></i> Apr 2026</span><span class="meta-dot" aria-hidden="true">&middot;</span><span><i class="bi bi-clock" aria-hidden="true"></i> 3 min read</span></div>
-							<h3 class="mb-2"><a href="#" class="vlog-readmore" data-index="2">IIT Career Day 2026</a></h3>
-							<p>Stepping into the IIT Career Day 2026 was more than just attending an event it was a defining moment in my journey.</p>
-							<div class="sr-only">Stepping into the IIT Career Day 2026 was more than just attending an event it was a defining moment in my journey as an aspiring software engineer. This event brought together leading companies, industry professionals, and ambitious students, creating an environment filled with opportunities, innovation, and inspiration. During the career day, I engaged directly with industry professionals, showcased my skills and academic projects, understood real world expectations in the tech industry, and experienced real interview scenarios.</div>
-							<button class="blog-readmore-link vlog-readmore" data-index="2">Read Article <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-						</div>
-					</article>
-				</div>
-			</div>
+	<section class="education" id="resume-section" aria-labelledby="education-title">
+		<div class="education-head">
+			<h2 id="education-title" class="h-m reveal"><span class="w"><i>My</i></span> <span class="w"><i>education</i></span></h2>
+			<p class="lead rise">The degrees, certifications and coursework that shape how I build software today.</p>
 		</div>
+		<ol class="path">
+			<li>
+				<h3>BSc (Hons) Computer Science</h3>
+				<p>University of Westminster, affiliated with Informatics Institute of Technology</p>
+				<p class="soft">2025 to present</p>
+			</li>
+			<li>
+				<h3>Foundation Certificate in Higher Education</h3>
+				<p>Informatics Institute of Technology</p>
+				<p class="soft">2024 to 2025</p>
+			</li>
+			<li>
+				<h3>Comprehensive Master in Java Development (CMJD)</h3>
+				<p>Institute of Software Engineering (IJSE)</p>
+				<p class="soft">2024</p>
+			</li>
+			<li>
+				<h3>Certificate in Web Development</h3>
+				<p>Informatics Institute of Technology</p>
+				<p class="soft">2024</p>
+			</li>
+			<li>
+				<h3>School education</h3>
+				<p>St. Aloysius’ College, Galle</p>
+				<p class="soft">2012 to 2023</p>
+			</li>
+		</ol>
 	</section>
 
-	<!-- Vlog Article Panel (Reusable, slide-in reader) -->
-	<div id="vlog-modal" class="vlog-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vlog-modal-title" tabindex="-1">
-		<div class="vlog-modal-backdrop" data-vlog-dismiss></div>
-		<div class="vlog-modal-content">
-			<div class="vlog-modal-progress" aria-hidden="true"><span id="vlog-modal-progress-bar"></span></div>
-
-			<header class="vlog-modal-topbar">
-				<span class="vlog-modal-brand"><i class="bi bi-journal-text" aria-hidden="true"></i> Article</span>
-				<button type="button" class="vlog-modal-close" title="Close" aria-label="Close article" data-vlog-dismiss>
-					<i class="bi bi-x-lg" aria-hidden="true"></i>
-				</button>
-			</header>
-
-			<div class="vlog-modal-scroll">
-				<div id="vlog-modal-image" class="vlog-modal-image"></div>
-
-				<div class="vlog-modal-body">
-					<span id="vlog-modal-category" class="vlog-modal-tag"></span>
-					<h2 id="vlog-modal-title"></h2>
-					<p class="vlog-modal-meta">
-						<span><i class="bi bi-calendar3" aria-hidden="true"></i> <span id="vlog-modal-date"></span></span>
-						<span class="vlog-modal-meta-dot" aria-hidden="true">&middot;</span>
-						<span><i class="bi bi-clock" aria-hidden="true"></i> <span id="vlog-modal-readtime"></span></span>
-					</p>
-
-					<div id="vlog-modal-description" class="vlog-modal-description"></div>
-					<div id="vlog-modal-extra"></div>
-
-					<div class="vlog-modal-footer">
-						<div class="vlog-modal-author">
-							<span class="vlog-modal-author-avatar">AM</span>
-							<span class="vlog-modal-author-text">
-								<strong>Avishka Madushan</strong>
-								<small>IT Student &amp; Software Developer</small>
-							</span>
-						</div>
-						<div id="vlog-modal-social" class="vlog-modal-social">
-							<span class="vlog-modal-social-label">Share</span>
-							<a href="https://twitter.com/share?url=https://www.avishkamadushan.lk" target="_blank" rel="noopener noreferrer" title="Share on Twitter" aria-label="Share on Twitter" class="vlog-share-btn vlog-share-twitter"><i class="icon-twitter" aria-hidden="true"></i></a>
-							<a href="https://facebook.com/sharer/sharer.php?u=https://www.avishkamadushan.lk" target="_blank" rel="noopener noreferrer" title="Share on Facebook" aria-label="Share on Facebook" class="vlog-share-btn vlog-share-facebook"><i class="icon-facebook" aria-hidden="true"></i></a>
-							<a href="https://www.linkedin.com/shareArticle?mini=true&url=https://www.avishkamadushan.lk" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn" aria-label="Share on LinkedIn" class="vlog-share-btn vlog-share-linkedin"><i class="icon-linkedin" aria-hidden="true"></i></a>
-							<a href="https://wa.me/?text=https://www.avishkamadushan.lk" target="_blank" rel="noopener noreferrer" title="Share on WhatsApp" aria-label="Share on WhatsApp" class="vlog-share-btn vlog-share-whatsapp"><i class="icon-whatsapp" aria-hidden="true"></i></a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-
-
-	<section class="ftco-section about-2030" id="about-section" aria-label="About Me">
-		<div class="container">
-
-			<div class="row justify-content-center pb-4">
-				<div class="col-md-12 heading-section text-center ftco-animate">
-					<h2 class="big big-2 d-none d-md-block">About</h2>
-					<span class="services-eyebrow">Get To Know Me</span>
-					<h2 class="mb-4">About Me</h2>
-					<p>The developer behind the ideas, what I build, how I solve problems, and what I&rsquo;m working toward.</p>
-				</div>
-			</div>
-
-			<div class="about-2030__grid">
-
-				<!-- Photo column -->
-				<div class="about-2030__media ftco-animate">
-					<div class="about-2030__photo-frame">
-						<div class="about-2030__photo"
-							style="background-image:url(images/bg_1.webp);"
-							role="img" aria-label="Avishka Madushan profile photo"></div>
-					</div>
-
-					<div class="about-2030__float-card about-2030__float-card--top">
-						<i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
-						<div>
-							<strong>BSc (Hons) Computer Science</strong>
-							<span>University of Westminster</span>
-							<span>Informatics Institute of Technology</span>
-						</div>
-					</div>
-
-					<div class="about-2030__float-card about-2030__float-card--bottom">
-						<i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-						<div>
-							<strong>Southern Province</strong>
-							<span>Sri Lanka</span>
-						</div>
-					</div>
-				</div>
-
-				<!-- Content column -->
-				<div class="about-2030__content ftco-animate">
-					<h3 class="about-2030__headline">Building meaningful software. <span>Turning ideas into impact.</span></h3>
-					<p class="about-2030__bio">
-						I&rsquo;m a Computer Science undergraduate and Full Stack Developer focused on building scalable,
-						user centered digital products. From modern web applications and Flutter apps to robust REST
-						APIs, I enjoy turning complex problems into clean, practical solutions.
-					</p>
-					<p class="about-2030__bio">
-						My approach combines software engineering, problem solving, product thinking, and continuous
-						learning with a long term goal of creating technology that makes a meaningful impact.
-					</p>
-
-					<div class="about-2030__stats" role="list">
-						<div class="about-2030__stat" role="listitem">
-							<span class="about-2030__stat-num" data-count="3">0</span>
-							<span class="about-2030__stat-label">Projects Shipped</span>
-						</div>
-						<div class="about-2030__stat" role="listitem">
-							<span class="about-2030__stat-num" data-count="10">0</span>
-							<span class="about-2030__stat-label">Technologies</span>
-						</div>
-					</div>
-
-					<div class="about-2030__focus">
-						<span class="about-2030__focus-label">Currently focused on</span>
-						<div class="about-2030__focus-tags">
-							<span>Flutter</span><span>React / Next.js</span><span>Node.js</span><span>MongoDB</span><span>System Design</span>
-						</div>
-					</div>
-
-					<div class="about-2030__cta">
-						<a href="cv/W.G.Avishka_Madushan.pdf" class="btn btn-primary about-2030__cta-btn py-3 px-4" download>
-							<span>Download CV</span>
-							<span class="about-2030__cta-icon" aria-hidden="true">
-								<svg viewBox="0 0 24 24" fill="none"><path d="M12 4v13M12 17l-5.5-5.5M12 17l5.5-5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 21h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-							</span>
-						</a>
-						<a href="#contact-section" class="btn btn-white btn-outline-white about-2030__cta-btn py-3 px-4">
-							<span>Let&rsquo;s Talk</span>
-							<span class="about-2030__cta-icon" aria-hidden="true">
-								<svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-							</span>
-						</a>
-					</div>
-				</div>
-			</div>
-		</div>
+	<section class="blog" id="blog-section" aria-labelledby="blog-title">
+		<h2 id="blog-title" class="h-l reveal"><span class="w"><i>From</i></span> <span class="w"><i>my</i></span> <span class="w"><i>blog</i></span></h2>
+		<ul>
+			<li><button type="button" data-open="article-0">
+				<img src="images/project-5.webp" alt="" width="1200" height="675" loading="lazy">
+				<span class="blog-title">How I built my portfolio website</span>
+				<span class="soft">Web development, February 2026</span>
+			</button></li>
+			<li><button type="button" data-open="article-1">
+				<img src="images/image_2.webp" alt="" width="1200" height="675" loading="lazy">
+				<span class="blog-title">Industry visit to IFS</span>
+				<span class="soft">Career, March 2026</span>
+			</button></li>
+			<li><button type="button" data-open="article-2">
+				<img src="images/image_3.webp" alt="" width="1200" height="675" loading="lazy">
+				<span class="blog-title">IIT Career Day 2026</span>
+				<span class="soft">Career, April 2026</span>
+			</button></li>
+		</ul>
 	</section>
 
-	<section class="ftco-section services-premium" id="services-section" aria-label="Services">
-		<div class="container">
-			<div class="row justify-content-center pb-4">
-				<div class="col-md-12 heading-section text-center ftco-animate">
-					<h2 class="big big-2 d-none d-md-block">Services</h2>
-					<span class="services-eyebrow">What I Do</span>
-					<h2 class="mb-4">Services</h2>
-					<p>Delivering reliable and scalable tech solutions</p>
-				</div>
-			</div>
-
-			<div class="services-group">
-				<div class="services-group-label ftco-animate">
-					<span class="services-group-line" aria-hidden="true"></span>
-					<span>Software Engineering</span>
-				</div>
-				<div class="services-grid">
-					<a href="#projects-section" class="services-1" data-tag="Core" style="--sd:0s">
-						<span class="services-index">01</span>
-						<span class="icon">
-							<i class="bi bi-code-slash"></i>
-						</span>
-						<div class="desc">
-							<h3>Backend Development</h3>
-							<p>APIs, databases, and server-side logic engineered for reliability at scale.</p>
-							<span class="services-stack">Node.js &middot; Java &middot; SQL/MongoDB</span>
-						</div>
-						<span class="services-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
-					</a>
-					<a href="#projects-section" class="services-1" data-tag="Core" style="--sd:0.08s">
-						<span class="services-index">02</span>
-						<span class="icon">
-							<i class="bi bi-browser-safari"></i>
-						</span>
-						<div class="desc">
-							<h3>Web Development</h3>
-							<p>Responsive, accessible, and fast websites built with modern front-end craft.</p>
-							<span class="services-stack">HTML5 &middot; CSS3 &middot; JavaScript</span>
-						</div>
-						<span class="services-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
-					</a>
-					<a href="#projects-section" class="services-1" data-tag="Core" style="--sd:0.16s">
-						<span class="services-index">03</span>
-						<span class="icon">
-							<i class="bi bi-phone-fill"></i>
-						</span>
-						<div class="desc">
-							<h3>Mobile App Development</h3>
-							<p>Cross-platform apps with smooth UX, from prototype to production.</p>
-							<span class="services-stack">Flutter &middot; React Native</span>
-						</div>
-						<span class="services-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
-					</a>
-				</div>
-			</div>
-
-			<div class="services-group">
-				<div class="services-group-label ftco-animate">
-					<span class="services-group-line" aria-hidden="true"></span>
-					<span>Creative &amp; Mentoring</span>
-				</div>
-				<div class="services-grid">
-					<a href="#contact-section" class="services-1 services-1--creative" data-tag="Creative" style="--sd:0.24s">
-						<span class="services-index">04</span>
-						<span class="icon">
-							<i class="bi bi-camera-fill"></i>
-						</span>
-						<div class="desc">
-							<h3>Photography</h3>
-							<p>Event and portrait photography with a clean, story-first eye.</p>
-							<span class="services-stack">Portraits &middot; Events</span>
-						</div>
-						<span class="services-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
-					</a>
-					<a href="#contact-section" class="services-1 services-1--creative" data-tag="Creative" style="--sd:0.32s">
-						<span class="services-index">05</span>
-						<span class="icon">
-							<i class="bi bi-camera-reels-fill"></i>
-						</span>
-						<div class="desc">
-							<h3>Videography</h3>
-							<p>Short-form and event video, shot and edited for social-ready delivery.</p>
-							<span class="services-stack">Filming &middot; Editing</span>
-						</div>
-						<span class="services-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
-					</a>
-					<a href="#contact-section" class="services-1 services-1--creative" data-tag="Mentoring" style="--sd:0.4s">
-						<span class="services-index">06</span>
-						<span class="icon">
-							<i class="bi bi-mortarboard-fill"></i>
-						</span>
-						<div class="desc">
-							<h3>Teaching</h3>
-							<p>Breaking down programming fundamentals for beginners, one concept at a time.</p>
-							<span class="services-stack">Java &middot; Python &middot; Web Basics</span>
-						</div>
-						<span class="services-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
-					</a>
-				</div>
-			</div>
+	<section class="contact" id="contact-section" aria-labelledby="contact-title">
+		<div class="contact-sky" aria-hidden="true"></div>
+		<div class="contact-text">
+			<h2 id="contact-title" class="h-l reveal"><span class="w"><i>Let’s</i></span> <span class="w"><i>build</i></span> <span class="w"><i>something</i></span> <span class="w"><i>great</i></span></h2>
+			<p class="lead rise">I’m available for freelance and internship work, and I reply within 24 hours.</p>
+			<a class="btn big rise" href="mailto:avishkamadushan4338@gmail.com">avishkamadushan4338@gmail.com</a>
 		</div>
+		<div class="laptop" aria-hidden="true"><span class="art"><img src="images/site/laptop.webp" alt="" width="845" height="641" loading="lazy"><img class="shine" src="images/site/laptop.webp" alt="" width="845" height="641" loading="lazy"></span></div>
+		<img class="drift" src="images/site/drift.webp" alt="" width="1536" height="1024" loading="lazy">
 	</section>
-
-
-	<section class="ftco-section" id="skills-section" aria-label="Skills">
-		<div class="container">
-			<div class="row justify-content-center pb-5">
-				<div class="col-md-12 heading-section text-center ftco-animate">
-					<h2 class="big big-2 d-none d-md-block">Tech Skills</h2>
-					<h2 class="mb-4">Skills &amp; Capabilities</h2>
-					<p>Languages, frameworks, and tools I use to design, build, and ship full-stack products</p>
-				</div>
-			</div>
-
-			<div class="skills-grid">
-				<div class="skill-card ftco-animate">
-					<div class="skill-card-head">
-						<span class="skill-card-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none"><path d="M8 5L3 12l5 7M16 5l5 7-5 7M14 3l-4 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-						</span>
-						<div>
-							<h3>Languages</h3>
-							<p class="skill-card-tagline">Core languages I write production code in</p>
-						</div>
-					</div>
-					<ul class="skill-tags">
-						<li><span class="skill-tag-dot" style="background:#3776AB"></span>Python</li>
-						<li><span class="skill-tag-dot" style="background:#EA2D2E"></span>Java</li>
-						<li><span class="skill-tag-dot" style="background:#F7DF1E"></span>JavaScript</li>
-						<li><span class="skill-tag-dot" style="background:#E34F26"></span>HTML5</li>
-						<li><span class="skill-tag-dot" style="background:#1572B6"></span>CSS3</li>
-						<li><span class="skill-tag-dot" style="background:#4479A1"></span>SQL</li>
-					</ul>
-				</div>
-
-				<div class="skill-card ftco-animate">
-					<div class="skill-card-head">
-						<span class="skill-card-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 18v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-						</span>
-						<div>
-							<h3>Frontend &amp; UI</h3>
-							<p class="skill-card-tagline">Building responsive, accessible interfaces</p>
-						</div>
-					</div>
-					<ul class="skill-tags">
-						<li><span class="skill-tag-dot" style="background:#61DAFB"></span>React.js</li>
-						<li><span class="skill-tag-dot" style="background:#000000"></span>Next.js</li>
-						<li><span class="skill-tag-dot" style="background:#7952B3"></span>Bootstrap</li>
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>Responsive Design</li>
-						<li><span class="skill-tag-dot" style="background:#54F5B5"></span>UI/UX Design</li>
-					</ul>
-				</div>
-
-				<div class="skill-card ftco-animate">
-					<div class="skill-card-head">
-						<span class="skill-card-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="19" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/></svg>
-						</span>
-						<div>
-							<h3>Backend &amp; APIs</h3>
-							<p class="skill-card-tagline">Server logic, REST APIs, and app architecture</p>
-						</div>
-					</div>
-					<ul class="skill-tags">
-						<li><span class="skill-tag-dot" style="background:#339933"></span>Node.js</li>
-						<li><span class="skill-tag-dot" style="background:#FFFFFF;border:1px solid rgba(255,255,255,.35)"></span>Express.js</li>
-						<li><span class="skill-tag-dot" style="background:#02569B"></span>Flutter</li>
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>REST APIs</li>
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>OOP</li>
-					</ul>
-				</div>
-
-				<div class="skill-card ftco-animate">
-					<div class="skill-card-head">
-						<span class="skill-card-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" stroke="currentColor" stroke-width="1.8"/></svg>
-						</span>
-						<div>
-							<h3>Databases</h3>
-							<p class="skill-card-tagline">Schema design and data persistence</p>
-						</div>
-					</div>
-					<ul class="skill-tags">
-						<li><span class="skill-tag-dot" style="background:#47A248"></span>MongoDB</li>
-						<li><span class="skill-tag-dot" style="background:#4479A1"></span>MySQL</li>
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>Database Design</li>
-					</ul>
-				</div>
-
-				<div class="skill-card ftco-animate">
-					<div class="skill-card-head">
-						<span class="skill-card-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.5-3.5a5 5 0 01-6.2 6.2L5 22l-2-2 10-10.1a5 5 0 016.2-6.2l-3.5 3.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-						</span>
-						<div>
-							<h3>Tools &amp; Workflow</h3>
-							<p class="skill-card-tagline">Day-to-day engineering toolchain</p>
-						</div>
-					</div>
-					<ul class="skill-tags">
-						<li><span class="skill-tag-dot" style="background:#F05032"></span>Git</li>
-						<li><span class="skill-tag-dot" style="background:#FFFFFF;border:1px solid rgba(255,255,255,.35)"></span>GitHub</li>
-						<li><span class="skill-tag-dot" style="background:#007ACC"></span>VS Code</li>
-						<li><span class="skill-tag-dot" style="background:#FF6C37"></span>Postman</li>
-						<li><span class="skill-tag-dot" style="background:#F24E1E"></span>Figma</li>
-					</ul>
-				</div>
-
-				<div class="skill-card ftco-animate">
-					<div class="skill-card-head">
-						<span class="skill-card-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.5-4 4.5-6 7.5-6s6 2 7.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-						</span>
-						<div>
-							<h3>Professional Skills</h3>
-							<p class="skill-card-tagline">How I work in teams and lead projects</p>
-						</div>
-					</div>
-					<ul class="skill-tags">
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>Team Leadership</li>
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>Project Management</li>
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>Problem Solving</li>
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>Critical Thinking</li>
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>Communication</li>
-						<li><span class="skill-tag-dot" style="background:#00D6A0"></span>Time Management</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	<section class="ftco-section ftco-project" id="projects-section" aria-label="Projects">
-		<div class="container">
-			<div class="row justify-content-center pb-4">
-				<div class="col-md-12 heading-section text-center ftco-animate">
-					<h2 class="big big-2 d-none d-md-block">Projects</h2>
-					<span class="services-eyebrow">Selected Work</span>
-					<h2 class="mb-4">My Projects</h2>
-					<p>Real-world applications built with creativity — filter by type or explore the full case study</p>
-				</div>
-			</div>
-
-			<div class="pm-filters ftco-animate" role="group" aria-label="Filter projects">
-				<button type="button" class="pm-filter-pill is-active" data-filter="all">All Projects</button>
-				<button type="button" class="pm-filter-pill" data-filter="group">Group</button>
-				<button type="button" class="pm-filter-pill" data-filter="individual">Individual</button>
-				<button type="button" class="pm-filter-pill" data-filter="web">Web</button>
-				<button type="button" class="pm-filter-pill" data-filter="mobile">Mobile</button>
-			</div>
-
-			<div class="projects-grid" id="projects-grid">
-				<!-- Cards are rendered by js/premium.js from projectData so grid + modal always agree -->
-			</div>
-
-			<p class="pm-empty-state" id="pm-empty-state" hidden>No projects match this filter yet.</p>
-		</div>
-	</section>
-
-	<!-- Project Case-Study Panel (right-side drawer, mirrors #vlog-modal) -->
-	<div id="pm-modal" class="pm-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pm-modal-title" tabindex="-1">
-		<div class="pm-modal-backdrop" data-pm-dismiss></div>
-		<div class="pm-modal-content">
-			<div class="pm-modal-progress" aria-hidden="true"><span id="pm-modal-progress-bar"></span></div>
-
-			<header class="pm-modal-topbar">
-				<span class="pm-modal-brand"><i class="bi bi-kanban" aria-hidden="true"></i> Case Study</span>
-				<button type="button" class="pm-modal-close" title="Close" aria-label="Close project details" data-pm-dismiss>
-					<i class="bi bi-x-lg" aria-hidden="true"></i>
-				</button>
-			</header>
-
-			<div class="pm-modal-scroll">
-				<div id="pm-modal-image" class="pm-modal-image"></div>
-
-				<div class="pm-modal-body">
-					<span id="pm-modal-badge" class="pm-modal-tag"></span>
-					<h2 id="pm-modal-title"></h2>
-					<p class="pm-modal-meta">
-						<span><i class="bi bi-calendar3" aria-hidden="true"></i> <span id="pm-modal-duration"></span></span>
-					</p>
-					<p id="pm-modal-summary" class="pm-modal-summary"></p>
-
-					<div class="pm-modal-tabs" role="tablist" aria-label="Project details">
-						<button type="button" class="pm-tab is-active" role="tab" data-tab="overview" aria-selected="true">Overview</button>
-						<button type="button" class="pm-tab" role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
-						<button type="button" class="pm-tab" role="tab" data-tab="posts" aria-selected="false">Posts</button>
-					</div>
-
-					<div class="pm-tab-panel is-active" data-panel="overview">
-						<div id="pm-modal-description" class="pm-modal-description"></div>
-						<h3 class="pm-panel-heading">Key Features</h3>
-						<ul id="pm-modal-features" class="pm-modal-features"></ul>
-						<h3 class="pm-panel-heading">Tech Stack</h3>
-						<div id="pm-modal-tech" class="pm-modal-tech"></div>
-					</div>
-
-					<div class="pm-tab-panel" data-panel="gallery">
-						<div id="pm-modal-gallery" class="pm-modal-gallery"></div>
-					</div>
-
-					<div class="pm-tab-panel" data-panel="posts">
-						<div id="pm-modal-posts" class="pm-modal-posts"></div>
-					</div>
-
-					<div class="pm-modal-footer">
-						<div id="pm-modal-actions" class="pm-modal-actions"></div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<script>
-		const projectData = {
-			ravana: {
-				title: 'Lakwedha – Ravana 2.0',
-				type: 'Group Project',
-				badgeClass: 'group',
-				category: ['group', 'web', 'mobile'],
-				duration: '2025/9 – 2026/4',
-				image: 'images/project-4.webp',
-				gallery: ['images/project-4.webp'],
-				summary: 'A digital Ayurvedic doctor-channeling platform connecting patients with government-verified practitioners built across a Flutter app, Node.js API, and two React/Next.js web portals.',
-				tech: ['Flutter', 'React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'JWT'],
-				description: `Full-stack lead on a 6-member team building Lakwedha, an end-to-end Ayurvedic healthcare platform for Sri Lanka. The system spans four coordinated codebases sharing one Node.js/Express API: a Flutter patient app, a React doctor portal, a Next.js admin panel, and the backend itself.<br><br>I owned the doctor-channeling sub-system — OTP-based patient registration, JWT auth, doctor availability search, appointment booking, and a notification pipeline that alerts patients automatically when a doctor cancels a session. The API is versioned and namespaced (/api/v1/) across auth, doctor-channeling, channeling-sessions, patient-notifications, and dashboard modules, backed by MongoDB Atlas.`,
-				features: [
-					'OTP-verified patient registration & JWT authentication',
-					'Doctor search with real-time availability & slot booking',
-					'Automated patient notifications on session cancellation',
-					'Doctor portal for managing sessions & appointments',
-					'Admin dashboard for platform oversight',
-					'Versioned REST API (/api/v1/) across 8+ route groups'
-				],
-				github: 'https://github.com/GovinduDandeniya/Lakwedha.git',
-				demo: 'https://www.youtube.com/watch?v=WdzU5EfEHGE&feature=youtu.be',
-				pdf: 'cv/lakwedha.lk.pdf',
-				posts: [
-					{ title: 'Team kickoff & system architecture', date: 'Sep 2025', excerpt: 'Formed the 6-member team and scoped a 4-part architecture — Flutter patient app, Node.js/Express API, React doctor portal, and Next.js admin panel — sharing one MongoDB-backed backend.' },
-					{ title: 'Doctor-channeling & booking flow shipped', date: 'Jan 2026', excerpt: 'Delivered the doctor-channeling sub-system end to end: availability search, appointment booking, and appointment history, exposed under a versioned /api/v1/ namespace.' },
-					{ title: 'Notification pipeline & doctor portal integration', date: 'Mar 2026', excerpt: 'Wired up automatic patient notifications for doctor-initiated cancellations, plus mark-as-read endpoints, and integrated the flow into the React doctor portal dashboard.' }
-				]
-			},
-			portfolio: {
-				title: 'Personal Portfolio Website',
-				type: 'Individual Project',
-				badgeClass: 'individual',
-				category: ['individual', 'web'],
-				duration: '2026/1 – 2026/2',
-				image: 'images/project-5.webp',
-				gallery: ['images/project-5.webp'],
-				summary: 'A responsive, single-page portfolio with a data-driven project/blog system, light/dark themes, and SEO built in — the live landing page for avishkamadushan.lk.',
-				tech: ['HTML5', 'CSS3', 'Bootstrap', 'Vanilla JS', 'jQuery', 'AOS', 'GitHub Pages'],
-				description: `A responsive, single-page personal portfolio built as a static HTML/CSS/JS site with no build step, deployed on GitHub Pages behind a custom domain. All content — projects, blog posts, skills — is data-driven from JS objects inside index.html, so the card grid, filters, and modals stay in sync automatically whenever an entry is added or edited.<br><br>The site includes an animated particle splash screen, a split-layout hero with a rotating role word, an editorial About section with animated stat counters, category-grouped Skills cards, a filterable Projects grid with per-project modal detail views, and a Blog covering write-ups like the IFS industry visit, IIT Career Day, and this portfolio's own build.`,
-				features: [
-					'Animated particle splash screen with progress bar',
-					'Split-layout hero with animated mesh background & rotating role word',
-					'Light/dark theme toggle with persisted preference & forced-colors support',
-					'Data-driven Projects grid — filterable (All / Group / Individual / Web / Mobile) with modal detail view, PDF report, and update history per project',
-					'Editorial About section with animated stat counters',
-					'Category-grouped Skills cards (Languages, Frontend & UI, Backend & APIs, Databases, Tools, Professional Skills)',
-					'Blog section with articles & vlogs',
-					'SEO-optimised with Open Graph, Twitter Card, JSON-LD, plus llms.txt for AI/LLM discoverability'
-				],
-				github: 'https://github.com/avishkamadushan4338/Avishka_madushan.git',
-				host: 'https://www.avishkamadushan.lk',
-				pdf: 'pdf/portfolio.pdf',
-				posts: [
-					{ title: 'Data-driven project & blog system', date: 'Jan 2026', excerpt: 'Structured all projects and blog posts as JS data objects inside index.html, so the card grid, filters, and modals render and stay in sync automatically.' },
-					{ title: 'Splash screen, hero & theme system', date: 'Jan 2026', excerpt: 'Built the animated particle splash screen, the split-layout animated hero, and a light/dark theme toggle with persisted preference and forced-colors support.' },
-					{ title: 'v1 launched on GitHub Pages', date: 'Feb 2026', excerpt: 'Shipped the first version with responsive layout, scroll animations, and a working contact flow, deployed live on GitHub Pages behind the avishkamadushan.lk custom domain.' }
-				]
-			},
-			mathgenios: {
-				title: 'Mathify – Kids Multiplication Game',
-				type: 'Individual Project',
-				badgeClass: 'individual',
-				category: ['individual', 'web'],
-				duration: '2026/2 – 2026/7',
-				image: 'images/project-3.webp',
-				gallery: ['images/project-3.webp'],
-				summary: 'A gamified cross-platform math app that builds multiplication fluency in kids through adaptive lessons, achievements, and rankings.',
-				tech: ['Flutter', 'Dart', 'Node.js', 'MongoDB'],
-				description: `Mathify is a gamified mathematics learning platform built to improve multiplication skills in children aged 7 and above through adaptive lessons, achievements, rankings, and engaging gameplay. Built with Flutter as a cross-platform client, it talks to a Node.js/Express REST API for authentication, lesson content, progress tracking, and gamification data.`,
-				features: [
-					'Adaptive Lesson Paths & Interactive Lesson Engine',
-					'Practice Mode & Timed Challenge Mode',
-					'Multiplication Tables Drills & Daily Streaks',
-					'Achievements, Badges & Collectible Avatars',
-					'XP-Based Ranking System & Leaderboard',
-					'Email/Google Sign-In with OTP Verification'
-				],
-				github: 'https://github.com/avishkamadushan4338/mathify.git',
-				pdf: 'pdf/Mathify.pdf',
-				posts: [
-					{ title: 'Core quiz engine built', date: 'Feb 2026', excerpt: 'Built the timed-quiz engine with score tracking and three difficulty tiers, plus a kid-friendly UI pass.' }
-				]
-			}
-		};
-
-		/* ── Render project cards from projectData so grid + modal never drift ── */
-		const projectsGrid = document.getElementById('projects-grid');
-		const emptyState = document.getElementById('pm-empty-state');
-
-		function badgeIconRow(p) {
-			const icons = [];
-			if (p.pdf) icons.push('<span class="pm-card-flag" title="PDF available"><i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i></span>');
-			if (p.posts && p.posts.length) icons.push(`<span class="pm-card-flag" title="${p.posts.length} update${p.posts.length > 1 ? 's' : ''}"><i class="bi bi-journal-text" aria-hidden="true"></i> ${p.posts.length}</span>`);
-			return icons.join('');
-		}
-
-		Object.keys(projectData).forEach(id => {
-			const p = projectData[id];
-			const card = document.createElement('div');
-			card.className = 'project-card';
-			card.dataset.project = id;
-			card.dataset.category = p.category.join(' ');
-			card.setAttribute('role', 'button');
-			card.setAttribute('tabindex', '0');
-			card.setAttribute('aria-haspopup', 'dialog');
-			card.innerHTML = `
-				<div class="project-img" style="background-image:url('${p.image}');" role="img" aria-label="${p.title} project screenshot"></div>
-				<div class="project-content">
-					<div class="project-title">${p.title}</div>
-					<p class="project-summary">${p.summary}</p>
-					<div class="project-card-footer">
-						<span class="project-badge ${p.badgeClass}">${p.type}</span>
-						<span class="pm-card-flags">${badgeIconRow(p)}</span>
-					</div>
-				</div>
-			`;
-			card.addEventListener('click', () => showProjectModal(id));
-			card.addEventListener('keydown', e => {
-				if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showProjectModal(id); }
-			});
-			projectsGrid.appendChild(card);
-		});
-
-		/* ── Filters ── */
-		document.querySelectorAll('.pm-filter-pill').forEach(pill => {
-			pill.addEventListener('click', () => {
-				document.querySelectorAll('.pm-filter-pill').forEach(p => p.classList.remove('is-active'));
-				pill.classList.add('is-active');
-				const filter = pill.dataset.filter;
-				let visibleCount = 0;
-				document.querySelectorAll('.project-card').forEach(card => {
-					const match = filter === 'all' || card.dataset.category.split(' ').includes(filter);
-					card.classList.toggle('is-hidden', !match);
-					if (match) visibleCount++;
-				});
-				emptyState.hidden = visibleCount !== 0;
-			});
-		});
-
-		/* ── Case-study modal (mirrors #vlog-modal drawer pattern) ── */
-		const pmModal = document.getElementById('pm-modal');
-		const pmScroll = pmModal.querySelector('.pm-modal-scroll');
-		const pmProgressBar = document.getElementById('pm-modal-progress-bar');
-		const pmImage = document.getElementById('pm-modal-image');
-		const pmTitle = document.getElementById('pm-modal-title');
-		const pmBadge = document.getElementById('pm-modal-badge');
-		const pmDuration = document.getElementById('pm-modal-duration');
-		const pmSummary = document.getElementById('pm-modal-summary');
-		const pmDescription = document.getElementById('pm-modal-description');
-		const pmFeatures = document.getElementById('pm-modal-features');
-		const pmTech = document.getElementById('pm-modal-tech');
-		const pmGallery = document.getElementById('pm-modal-gallery');
-		const pmPosts = document.getElementById('pm-modal-posts');
-		const pmActions = document.getElementById('pm-modal-actions');
-
-		function renderPmTabs(p) {
-			document.querySelectorAll('.pm-tab').forEach(t => t.classList.remove('is-active'));
-			document.querySelectorAll('.pm-tab-panel').forEach(t => t.classList.remove('is-active'));
-			document.querySelector('.pm-tab[data-tab="overview"]').classList.add('is-active');
-			document.querySelector('.pm-tab-panel[data-panel="overview"]').classList.add('is-active');
-
-			const galleryTab = document.querySelector('.pm-tab[data-tab="gallery"]');
-			galleryTab.hidden = !p.gallery || p.gallery.length < 2;
-
-			const postsTab = document.querySelector('.pm-tab[data-tab="posts"]');
-			postsTab.hidden = !p.posts || !p.posts.length;
-		}
-
-		function showProjectModal(id) {
-			const p = projectData[id];
-			if (!p) return;
-
-			pmImage.innerHTML = `<img src="${p.image}" alt="${p.title}" loading="lazy" width="1200" height="675"/>`;
-			pmBadge.textContent = p.type;
-			pmBadge.className = `pm-modal-tag ${p.badgeClass}`;
-			pmTitle.textContent = p.title;
-			pmDuration.textContent = p.duration;
-			pmSummary.textContent = p.summary;
-			pmDescription.innerHTML = `<p>${p.description}</p>`;
-			pmFeatures.innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
-			pmTech.innerHTML = p.tech.map(t => `<span class='tech-tag'>${t}</span>`).join('');
-
-			pmGallery.innerHTML = (p.gallery || [p.image]).map(src =>
-				`<div class="pm-gallery-item"><img src="${src}" alt="${p.title} screenshot" loading="lazy"/></div>`
-			).join('');
-
-			pmPosts.innerHTML = (p.posts && p.posts.length)
-				? p.posts.map((post, i) => `
-					<article class="pm-post" data-post-index="${i}">
-						<button type="button" class="pm-post-toggle" aria-expanded="false">
-							<span class="pm-post-title">${post.title}</span>
-							<span class="pm-post-date">${post.date}</span>
-							<i class="bi bi-chevron-down pm-post-chevron" aria-hidden="true"></i>
-						</button>
-						<div class="pm-post-body"><p>${post.excerpt}</p></div>
-					</article>
-				`).join('')
-				: '<p class="pm-posts-empty">No updates posted for this project yet.</p>';
-
-			pmPosts.querySelectorAll('.pm-post-toggle').forEach(btn => {
-				btn.addEventListener('click', () => {
-					const post = btn.closest('.pm-post');
-					const open = post.classList.toggle('is-open');
-					btn.setAttribute('aria-expanded', String(open));
-				});
-			});
-
-			const actionBtns = [];
-			actionBtns.push(`<a href="${p.github}" target="_blank" rel="noopener noreferrer" class="pm-action-btn pm-action-github"><i class="bi bi-github" aria-hidden="true"></i> View Code</a>`);
-			if (p.host) actionBtns.push(`<a href="${p.host}" target="_blank" rel="noopener noreferrer" class="pm-action-btn pm-action-demo"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Visit Site</a>`);
-			if (p.demo) actionBtns.push(`<a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="pm-action-btn pm-action-demo"><i class="bi bi-play-circle" aria-hidden="true"></i> Live Demo</a>`);
-			if (p.pdf) actionBtns.push(`<a href="${p.pdf}" target="_blank" rel="noopener noreferrer" download class="pm-action-btn pm-action-pdf"><i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i> Download PDF</a>`);
-			pmActions.innerHTML = actionBtns.join('');
-
-			renderPmTabs(p);
-			pmScroll.scrollTop = 0;
-			pmProgressBar.style.width = '0%';
-
-			document.body.classList.add('pm-modal-open');
-			pmModal.classList.add('is-open');
-			pmModal.removeAttribute('aria-hidden');
-			pmModal.dataset.previousFocus = id;
-			pmModal.tabIndex = -1;
-			pmModal.focus();
-		}
-
-		function closePmModal() {
-			if (!pmModal.classList.contains('is-open')) return;
-			pmModal.classList.remove('is-open');
-			pmModal.setAttribute('aria-hidden', 'true');
-			document.body.classList.remove('pm-modal-open');
-			try {
-				const prevId = pmModal.dataset.previousFocus;
-				if (prevId) { const el = document.querySelector(`.project-card[data-project="${prevId}"]`); if (el) el.focus(); }
-			} catch (e) {}
-		}
-
-		document.querySelectorAll('[data-pm-dismiss]').forEach(el => {
-			el.addEventListener('click', closePmModal);
-		});
-
-		document.querySelectorAll('.pm-tab').forEach(tabBtn => {
-			tabBtn.addEventListener('click', () => {
-				document.querySelectorAll('.pm-tab').forEach(t => { t.classList.remove('is-active'); t.setAttribute('aria-selected', 'false'); });
-				document.querySelectorAll('.pm-tab-panel').forEach(t => t.classList.remove('is-active'));
-				tabBtn.classList.add('is-active');
-				tabBtn.setAttribute('aria-selected', 'true');
-				document.querySelector(`.pm-tab-panel[data-panel="${tabBtn.dataset.tab}"]`).classList.add('is-active');
-				pmScroll.scrollTop = 0;
-			});
-		});
-
-		pmScroll.addEventListener('scroll', function () {
-			const max = pmScroll.scrollHeight - pmScroll.clientHeight;
-			const pct = max > 0 ? (pmScroll.scrollTop / max) * 100 : 0;
-			pmProgressBar.style.width = pct + '%';
-		});
-	</script>
-
-	<section class="ftco-section ftco-no-pb" id="resume-section" aria-label="Education">
-		<div class="container">
-			<div class="row justify-content-center pb-5">
-				<div class="col-md-10 heading-section text-center ftco-animate">
-					<span class="services-eyebrow">Academic Journey</span>
-					<h2 class="mb-4">Education</h2>
-					<p>A timeline of degrees, certifications, and coursework that shape how I build software today.</p>
-				</div>
-			</div>
-
-			<div class="edu-timeline">
-				<div class="edu-item ftco-animate is-current">
-					<div class="edu-card">
-						<div class="edu-card-top">
-							<span class="edu-date">2025 &ndash; Present</span>
-							<span class="edu-status edu-status--current">In Progress</span>
-						</div>
-						<h3>BSc (Hons) Computer Science</h3>
-						<span class="edu-org"><i class="bi bi-bank2" aria-hidden="true"></i> <span>University of Westminster &ndash;<br>affiliated with<br>Informatics Institute of Technology</span></span>
-					</div>
-					<div class="edu-rail"><div class="edu-icon"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></div></div>
-				</div>
-
-				<div class="edu-item ftco-animate">
-					<div class="edu-card">
-						<div class="edu-card-top">
-							<span class="edu-date">2024</span>
-							<span class="edu-status">Completed</span>
-						</div>
-						<h3>Comprehensive Master in Java Development &ndash; CMJD</h3>
-						<span class="edu-org"><i class="bi bi-bank2" aria-hidden="true"></i> Institute of Software Engineering (IJSE)</span>
-					</div>
-					<div class="edu-rail"><div class="edu-icon"><i class="bi bi-patch-check-fill" aria-hidden="true"></i></div></div>
-				</div>
-
-				<div class="edu-item ftco-animate">
-					<div class="edu-card">
-						<div class="edu-card-top">
-							<span class="edu-date">2024</span>
-							<span class="edu-status">Completed</span>
-						</div>
-						<h3>Certificate in Web Development</h3>
-						<span class="edu-org"><i class="bi bi-bank2" aria-hidden="true"></i> Informatics Institute of Technology</span>
-					</div>
-					<div class="edu-rail"><div class="edu-icon"><i class="bi bi-code-square" aria-hidden="true"></i></div></div>
-				</div>
-
-				<div class="edu-item ftco-animate">
-					<div class="edu-card">
-						<div class="edu-card-top">
-							<span class="edu-date">2024 &ndash; 2025</span>
-							<span class="edu-status">Completed</span>
-						</div>
-						<h3>Foundation Certificate in Higher Education</h3>
-						<span class="edu-org"><i class="bi bi-bank2" aria-hidden="true"></i> Informatics Institute of Technology</span>
-					</div>
-					<div class="edu-rail"><div class="edu-icon"><i class="bi bi-journal-bookmark-fill" aria-hidden="true"></i></div></div>
-				</div>
-
-				<div class="edu-item ftco-animate">
-					<div class="edu-card">
-						<div class="edu-card-top">
-							<span class="edu-date">2012 &ndash; 2023</span>
-							<span class="edu-status">Completed</span>
-						</div>
-						<h3>School Education</h3>
-						<span class="edu-org"><i class="bi bi-bank2" aria-hidden="true"></i> St. Aloysius&rsquo; College, Galle</span>
-					</div>
-					<div class="edu-rail"><div class="edu-icon"><i class="bi bi-book-half" aria-hidden="true"></i></div></div>
-				</div>
-			</div>
-
-			<div class="row justify-content-center mt-5">
-				<div class="col-md-6 text-center ftco-animate">
-					<p><a href="cv/W.G.Avishka_Madushan.pdf" class="btn btn-primary py-4 px-5" download>Download CV</a>
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	<!-- <section class="ftco-section ftco-hireme img margin-top" style="background-image: url(images/bg_1.jpg)">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-md-7 ftco-animate text-center">
-					<h2>I'm <span>Available</span> for freelancing</h2>
-					<p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
-					<p class="mb-0"><a href="#" class="btn btn-primary py-3 px-5">Hire me</a></p>
-				</div>
-			</div>
-		</div>
-	</section> -->
-
-	<section class="ftco-section contact-section ftco-no-pb" id="contact-section" aria-label="Contact">
-		<div class="container">
-			<div class="row justify-content-center mb-5 pb-2">
-				<div class="col-lg-7 heading-section text-center ftco-animate">
-					<span class="subheading">Get In Touch</span>
-					<h2 class="mb-4">Let&rsquo;s Build Something Great</h2>
-					<p>Have a project in mind, an opportunity, or just want to say hello? I&rsquo;d love to hear from you.</p>
-				</div>
-			</div>
-
-			<div class="contact-cards-row ftco-animate">
-				<div class="contact-card">
-					<span class="contact-card-icon" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
-					<h3>Location</h3>
-					<p class="contact-card-value">Southern Province, Sri Lanka</p>
-					<span class="contact-card-note">Open to remote opportunities</span>
-				</div>
-				<a href="tel:+94713316679" class="contact-card contact-card-link">
-					<span class="contact-card-icon" aria-hidden="true"><i class="bi bi-telephone-fill"></i></span>
-					<h3>Phone</h3>
-					<p class="contact-card-value">+94 71 331 6679</p>
-					<span class="contact-card-note">Available for business inquiries</span>
-				</a>
-				<a href="mailto:avishkamadushan4338@gmail.com" class="contact-card contact-card-link">
-					<span class="contact-card-icon" aria-hidden="true"><i class="bi bi-envelope-fill"></i></span>
-					<h3>Email</h3>
-					<p class="contact-card-value">avishkamadushan4338@gmail.com</p>
-					<span class="contact-card-note">Response within 24 hours</span>
-				</a>
-			</div>
-
-			<div class="contact-cta ftco-animate">
-				<span class="contact-cta-orb" aria-hidden="true"></span>
-				<div class="contact-cta-text">
-					<span class="contact-cta-status"><span class="contact-cta-dot" aria-hidden="true"></span>Available for freelance &amp; internship work</span>
-					<h3>Ready to start a conversation?</h3>
-					<p>Send an email and I&rsquo;ll get back to you as soon as I can.</p>
-				</div>
-				<a href="mailto:avishkamadushan4338@gmail.com" class="contact-cta-btn">
-					<span>Say Hello</span>
-					<i class="bi bi-arrow-right" aria-hidden="true"></i>
-				</a>
-			</div>
-		</div>
-	</section>
-
-
-
 </main>
-	<footer class="pf-footer" role="contentinfo">
-		<div class="pf-footer-glow"></div>
-		<div class="container pf-footer-inner">
 
-			<!-- Top: brand + tagline -->
-			<div class="pf-footer-brand">
-				<span class="pf-footer-logo">Avishka<span>.</span></span>
-				<p class="pf-footer-tagline">Building innovative digital solutions that make a difference.</p>
-				<div class="pf-footer-socials">
-					<a href="https://www.facebook.com/share/1EXFtjEHPi/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="icon-facebook"></i></a>
-					<a href="https://www.instagram.com/_avishka_madushan?igsh=MWVnM215aHkxNXJuZw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="icon-instagram"></i></a>
-					<a href="https://www.linkedin.com/in/avishka-madushan-2a5027353/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn"><i class="icon-linkedin"></i></a>
-					<a href="https://github.com/avishkamadushan4338" target="_blank" rel="me noopener noreferrer" aria-label="GitHub"><i class="icon-github"></i></a>
-				</div>
-			</div>
+<footer class="foot">
+	<div>
+		<a href="tel:+94713316679">+94 71 331 6679</a>
+		<p>Southern Province, Sri Lanka. Open to remote work.</p>
+	</div>
+	<div>
+		<p class="social"><a href="https://www.linkedin.com/in/avishka-madushan-2a5027353/" target="_blank" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/avishkamadushan4338" target="_blank" rel="me noopener noreferrer">GitHub</a><a href="https://www.instagram.com/_avishka_madushan" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/share/1EXFtjEHPi/" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+		<p>© 2026 Avishka Madushan</p>
+	</div>
+</footer>
 
-			<!-- Middle: nav columns -->
-			<div class="pf-footer-cols">
-				<div class="pf-footer-col">
-					<h4>Navigate</h4>
-					<ul>
-						<li><a href="#home-section">Home</a></li>
-						<li><a href="#blog-section">Blog</a></li>
-						<li><a href="#about-section">About</a></li>
-						<li><a href="#resume-section">Education</a></li>
-						<li><a href="#projects-section">Projects</a></li>
-						<li><a href="#contact-section">Contact</a></li>
-					</ul>
-				</div>
-				<div class="pf-footer-col">
-					<h4>Services</h4>
-					<ul>
-						<li>Web Design</li>
-						<li>Web Development</li>
-						<li>Backend Development</li>
-						<li>App Development</li>
-						<li>Photography</li>
-						<li>Videography</li>
-					</ul>
-				</div>
-				<div class="pf-footer-col">
-					<h4>Contact</h4>
-					<ul>
-						<li><i class="bi bi-geo-alt-fill"></i> Southern Province, Sri Lanka</li>
-						<li><a href="tel:+94713316679"><i class="bi bi-telephone-fill"></i> +94 71 331 6679</a></li>
-						<li><a href="mailto:avishkamadushan4338@gmail.com"><i class="bi bi-envelope-fill"></i> avishkamadushan4338@gmail.com</a></li>
-					</ul>
-				</div>
-			</div>
-
+	<dialog class="reader" id="case-ravana" aria-labelledby="case-ravana-title">
+		<button type="button" class="reader-close" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+		<div class="reader-body">
+			<img src="images/project-4.webp" alt="Lakwedha – Ravana 2.0 screenshot" width="1200" height="675" loading="lazy">
+			<h2 id="case-ravana-title">Lakwedha – Ravana 2.0</h2>
+			<p class="lead">A digital Ayurvedic doctor-channeling platform connecting patients with government-verified practitioners built across a Flutter app, Node.js API, and two React/Next.js web portals.</p>
+			<p>Full-stack lead on a 6-member team building Lakwedha, an end-to-end Ayurvedic healthcare platform for Sri Lanka. The system spans four coordinated codebases sharing one Node.js/Express API: a Flutter patient app, a React doctor portal, a Next.js admin panel, and the backend itself.</p>
+			<p>I owned the doctor-channeling sub-system — OTP-based patient registration, JWT auth, doctor availability search, appointment booking, and a notification pipeline that alerts patients automatically when a doctor cancels a session. The API is versioned and namespaced (/api/v1/) across auth, doctor-channeling, channeling-sessions, patient-notifications, and dashboard modules, backed by MongoDB Atlas.</p>
+			<h3>Key features</h3>
+			<ul><li>OTP-verified patient registration &amp; JWT authentication</li><li>Doctor search with real-time availability &amp; slot booking</li><li>Automated patient notifications on session cancellation</li><li>Doctor portal for managing sessions &amp; appointments</li><li>Admin dashboard for platform oversight</li><li>Versioned REST API (/api/v1/) across 8+ route groups</li></ul>
+			<h3>Built with</h3>
+			<p>Flutter, React, Next.js, Node.js, Express, MongoDB, JWT</p>
+			<h3>Updates</h3>
+			<h4>Team kickoff &amp; system architecture, Sep 2025</h4>
+			<p>Formed the 6-member team and scoped a 4-part architecture — Flutter patient app, Node.js/Express API, React doctor portal, and Next.js admin panel — sharing one MongoDB-backed backend.</p>
+			<h4>Doctor-channeling &amp; booking flow shipped, Jan 2026</h4>
+			<p>Delivered the doctor-channeling sub-system end to end: availability search, appointment booking, and appointment history, exposed under a versioned /api/v1/ namespace.</p>
+			<h4>Notification pipeline &amp; doctor portal integration, Mar 2026</h4>
+			<p>Wired up automatic patient notifications for doctor-initiated cancellations, plus mark-as-read endpoints, and integrated the flow into the React doctor portal dashboard.</p>
+			<p class="actions"><a class="btn " href="https://github.com/GovinduDandeniya/Lakwedha.git" target="_blank" rel="noopener noreferrer">View code</a><a class="btn quiet" href="https://www.youtube.com/watch?v=WdzU5EfEHGE&feature=youtu.be" target="_blank" rel="noopener noreferrer">Watch the demo</a><a class="btn quiet" href="cv/lakwedha.lk.pdf" download>Download PDF</a></p>
 		</div>
+	</dialog>
 
-		<!-- Bottom bar -->
-		<div class="pf-footer-bottom">
-			<div class="container">
-				<span>&copy; <script>document.write(new Date().getFullYear());</script> Avishka Madushan. All rights reserved.</span>
-				<span class="pf-footer-bottom-tag">Designed &amp; Built by <strong>Avishka Madushan</strong></span>
-			</div>
+	<dialog class="reader" id="case-mathgenios" aria-labelledby="case-mathgenios-title">
+		<button type="button" class="reader-close" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+		<div class="reader-body">
+			<img src="images/project-3.webp" alt="Mathify – Kids Multiplication Game screenshot" width="1200" height="675" loading="lazy">
+			<h2 id="case-mathgenios-title">Mathify – Kids Multiplication Game</h2>
+			<p class="lead">A gamified cross-platform math app that builds multiplication fluency in kids through adaptive lessons, achievements, and rankings.</p>
+			<p>Mathify is a gamified mathematics learning platform built to improve multiplication skills in children aged 7 and above through adaptive lessons, achievements, rankings, and engaging gameplay. Built with Flutter as a cross-platform client, it talks to a Node.js/Express REST API for authentication, lesson content, progress tracking, and gamification data.</p>
+			<h3>Key features</h3>
+			<ul><li>Adaptive Lesson Paths &amp; Interactive Lesson Engine</li><li>Practice Mode &amp; Timed Challenge Mode</li><li>Multiplication Tables Drills &amp; Daily Streaks</li><li>Achievements, Badges &amp; Collectible Avatars</li><li>XP-Based Ranking System &amp; Leaderboard</li><li>Email/Google Sign-In with OTP Verification</li></ul>
+			<h3>Built with</h3>
+			<p>Flutter, Dart, Node.js, MongoDB</p>
+			<h3>Updates</h3>
+			<h4>Core quiz engine built, Feb 2026</h4>
+			<p>Built the timed-quiz engine with score tracking and three difficulty tiers, plus a kid-friendly UI pass.</p>
+			<p class="actions"><a class="btn " href="https://github.com/avishkamadushan4338/mathify.git" target="_blank" rel="noopener noreferrer">View code</a><a class="btn quiet" href="pdf/Mathify.pdf" download>Download PDF</a></p>
 		</div>
-	</footer>
+	</dialog>
 
+	<dialog class="reader" id="case-portfolio" aria-labelledby="case-portfolio-title">
+		<button type="button" class="reader-close" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+		<div class="reader-body">
+			<img src="images/project-5.webp" alt="Personal Portfolio Website screenshot" width="1200" height="675" loading="lazy">
+			<h2 id="case-portfolio-title">Personal Portfolio Website</h2>
+			<p class="lead">The website you are on: a single-page portfolio with scroll-driven 3D scenes, built without a framework.</p>
+			<p>A responsive single-page portfolio built as a static HTML, CSS and JavaScript site with no build step. The scenes are driven by scrolling: the hero box moves into the introduction, project cards turn into place, services orbit, and the toolkit builds itself as a keyboard.</p>
+			<p>The page stays complete without the animation. Visitors who prefer reduced motion get a still version of the same layout, and the content is plain HTML that search engines and screen readers can read.</p>
+			<h3>Key features</h3>
+			<ul><li>Scroll-driven 3D scenes written without an animation library</li><li>Natural snowfall drawn in WebGL</li><li>Case studies and articles that open without leaving the page</li><li>Projects that can be filtered by type</li><li>Still version for reduced motion</li><li>Open Graph, Twitter Card, JSON-LD and llms.txt</li></ul>
+			<h3>Built with</h3>
+			<p>HTML5, CSS3, JavaScript, WebGL, Figma</p>
+			<h3>Updates</h3>
+			<h4>First version launched, Feb 2026</h4>
+			<p>Shipped the first version with a responsive layout, scroll animations and a working contact flow on the avishkamadushan.lk domain.</p>
+			<p class="actions"><a class="btn " href="https://github.com/avishkamadushan4338/Avishka_madushan.git" target="_blank" rel="noopener noreferrer">View code</a><a class="btn quiet" href="pdf/portfolio.pdf" download>Download PDF</a></p>
+		</div>
+	</dialog>
 
+	<dialog class="reader" id="article-0" aria-labelledby="article-0-title">
+		<button type="button" class="reader-close" data-close aria-label="Close article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+		<article class="reader-body">
+			<img src="images/project-5.webp" alt="" width="1200" height="675" loading="lazy">
+			<h2 id="article-0-title">How I Built My Portfolio Website</h2>
+			<p class="lead">Web development, February 2026</p>
+			<p>Building my own portfolio website was one of the most rewarding projects I have undertaken as a Computer Science undergraduate. This site is more than just a webpage — it is a reflection of my skills, personality, and growth as a developer.</p>
+			<p>I started by planning the structure and sections I wanted to showcase: a hero introduction, blog, about me, resume, services, skills, projects, and a contact section. Each section was designed to give visitors a clear picture of who I am and what I can do.</p>
+			<p>For the technology stack, I chose HTML5, CSS3, and JavaScript — the core web technologies I am most comfortable with. I integrated Bootstrap for responsive layout, Owl Carousel for the hero slider, and AOS for scroll animations. I also built a custom premium layer with glassmorphism effects, animated cursor, scroll progress bar, particle network, and typing animation to give the site a modern and polished look.</p>
+			<p>One of the biggest challenges was making the site fully responsive across all screen sizes — from large desktop monitors to small mobile screens. I spent a significant amount of time fine-tuning CSS media queries, font sizes, padding, and layout to ensure every section looks great on any device.</p>
+			<p>The Projects section features a dynamic modal system that displays detailed information about each project including tech stack, duration, features, and links to GitHub and live demos. The Blog section uses a similar modal approach, allowing visitors to read full articles without leaving the page.</p>
+			<p>Finally, the site is deployed and hosted on GitHub Pages, making it publicly accessible. This project taught me a great deal about UI/UX design principles, performance optimization, cross-browser compatibility, and the importance of clean, maintainable code.</p>
+			<p>This portfolio is a living project — I continue to update it as I complete new projects, earn certifications, and grow as a developer.</p>
+		</article>
+	</dialog>
 
-	<!-- loader -->
-	<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
-			<circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#CFE8DD" />
-			<circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
-				stroke="#00D6A0" />
-		</svg></div>
+	<dialog class="reader" id="article-1" aria-labelledby="article-1-title">
+		<button type="button" class="reader-close" data-close aria-label="Close article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+		<article class="reader-body">
+			<img src="images/image_2.webp" alt="" width="1200" height="675" loading="lazy">
+			<h2 id="article-1-title">Industry Visit to IFS Experience</h2>
+			<p class="lead">Career, March 2026</p>
+			<p>Today I had the opportunity to participate in an Industry Visit to the IFS office located at Orion City. This visit was organized for students of the Informatics Institute of Technology as part of our professional development exposure to the IT industry.</p>
+			<p>During the session, we had the chance to interact with industry experts, explore the company environment, and learn about real-world software development practices. The professionals shared valuable insights about career paths in the technology sector, industry expectations, and the skills required to succeed in the modern IT workplace.</p>
+			<p>One of the most interesting parts of the visit was understanding how a global enterprise software company like IFS operates, including their work culture, innovation process, and the technologies used in modern enterprise solutions.</p>
+			<p>This experience helped bridge the gap between academic learning and real industry practices, giving us a clearer vision of how our knowledge and skills can be applied in professional environments.</p>
+			<p>Overall, it was a valuable and inspiring experience that motivated me to continue improving my technical skills, problem-solving abilities, and professional mindset as I prepare for my future career in the IT industry.</p>
+		</article>
+	</dialog>
 
+	<dialog class="reader" id="article-2" aria-labelledby="article-2-title">
+		<button type="button" class="reader-close" data-close aria-label="Close article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+		<article class="reader-body">
+			<img src="images/image_3.webp" alt="" width="1200" height="675" loading="lazy">
+			<h2 id="article-2-title">IIT Career Day 2026</h2>
+			<p class="lead">Career, April 2026</p>
+			<p>Stepping into the IIT Career Day 2026 was more than just attending an event it was a defining moment in my journey as an aspiring software engineer.</p>
+			<p>This event brought together leading companies, industry professionals, and ambitious students under one roof, creating an environment filled with opportunities, innovation, and inspiration.</p>
+			<p>💼 My Experience</p>
+			<p>During the career day, I had the opportunity to:<br>• Engage directly with industry professionals<br>• Showcase my skills and academic projects<br>• Understand real-world expectations in the tech industry<br>• Experience real interview scenarios</p>
+			<p>One of the most exciting moments was being interviewed by the Amana Bank hiring team for a Project Management Intern role. This experience gave me valuable insight into how professional interviews are conducted and what companies expect from candidates.</p>
+		</article>
+	</dialog>
 
-	<script src="js/jquery.min.js"></script>
-	<script src="js/jquery-migrate-3.0.1.min.js"></script>
-	<script src="js/popper.min.js" defer></script>
-	<script src="js/bootstrap.min.js" defer></script>
-	<script src="js/jquery.easing.1.3.js" defer></script>
-	<script src="js/jquery.waypoints.min.js" defer></script>
-	<script src="js/jquery.stellar.min.js" defer></script>
-	<script src="js/owl.carousel.min.js" defer></script>
-	<script src="js/jquery.magnific-popup.min.js" defer></script>
-	<script src="js/aos.js" defer></script>
-	<script src="js/jquery.animateNumber.min.js" defer></script>
-	<script src="js/scrollax.min.js" defer></script>
-
-
-
-	<script>
-		// Vlog data structure for modal system
-		const vlogArticles = [
-			{
-				image: 'images/project-5.webp',
-				title: 'How I Built My Portfolio Website',
-				date: 'Feb 2026',
-				category: 'Web Development',
-				description: 'Step-by-step guide to designing and launching a modern, recruiter-friendly portfolio using HTML, CSS, and JavaScript.',
-				full: 'Building my own portfolio website was one of the most rewarding projects I have undertaken as a Computer Science undergraduate. This site is more than just a webpage — it is a reflection of my skills, personality, and growth as a developer.\n\nI started by planning the structure and sections I wanted to showcase: a hero introduction, blog, about me, resume, services, skills, projects, and a contact section. Each section was designed to give visitors a clear picture of who I am and what I can do.\n\nFor the technology stack, I chose HTML5, CSS3, and JavaScript — the core web technologies I am most comfortable with. I integrated Bootstrap for responsive layout, Owl Carousel for the hero slider, and AOS for scroll animations. I also built a custom premium layer with glassmorphism effects, animated cursor, scroll progress bar, particle network, and typing animation to give the site a modern and polished look.\n\nOne of the biggest challenges was making the site fully responsive across all screen sizes — from large desktop monitors to small mobile screens. I spent a significant amount of time fine-tuning CSS media queries, font sizes, padding, and layout to ensure every section looks great on any device.\n\nThe Projects section features a dynamic modal system that displays detailed information about each project including tech stack, duration, features, and links to GitHub and live demos. The Blog section uses a similar modal approach, allowing visitors to read full articles without leaving the page.\n\nFinally, the site is deployed and hosted on GitHub Pages, making it publicly accessible. This project taught me a great deal about UI/UX design principles, performance optimization, cross-browser compatibility, and the importance of clean, maintainable code.\n\nThis portfolio is a living project — I continue to update it as I complete new projects, earn certifications, and grow as a developer.'
-			},
-			{
-				image: 'images/image_2.webp',
-				title: 'Industry Visit to IFS Experience',
-				date: 'March 2026',
-				category: 'Career',
-				description: 'Discover the essential soft skills that help developers stand out and succeed in tech teams and interviews.',
-				full: 'Today I had the opportunity to participate in an Industry Visit to the IFS office located at Orion City. This visit was organized for students of the Informatics Institute of Technology as part of our professional development exposure to the IT industry.\n\nDuring the session, we had the chance to interact with industry experts, explore the company environment, and learn about real-world software development practices. The professionals shared valuable insights about career paths in the technology sector, industry expectations, and the skills required to succeed in the modern IT workplace.\n\nOne of the most interesting parts of the visit was understanding how a global enterprise software company like IFS operates, including their work culture, innovation process, and the technologies used in modern enterprise solutions.\n\nThis experience helped bridge the gap between academic learning and real industry practices, giving us a clearer vision of how our knowledge and skills can be applied in professional environments.\n\nOverall, it was a valuable and inspiring experience that motivated me to continue improving my technical skills, problem-solving abilities, and professional mindset as I prepare for my future career in the IT industry.'
-			},
-			{
-				image: 'images/image_3.webp',
-				title: 'IIT Career Day 2026',
-				date: 'Apr 2026',
-				category: 'Career',
-				description: 'Stepping into the IIT Career Day 2026 was more than just attending an event it was a defining moment in my journey as an aspiring software engineer.',
-				full: 'Stepping into the IIT Career Day 2026 was more than just attending an event it was a defining moment in my journey as an aspiring software engineer.\n\nThis event brought together leading companies, industry professionals, and ambitious students under one roof, creating an environment filled with opportunities, innovation, and inspiration.\n\n💼 My Experience\n\nDuring the career day, I had the opportunity to:\n• Engage directly with industry professionals\n• Showcase my skills and academic projects\n• Understand real-world expectations in the tech industry\n• Experience real interview scenarios\n\nOne of the most exciting moments was being interviewed by the Amana Bank hiring team for a Project Management Intern role. This experience gave me valuable insight into how professional interviews are conducted and what companies expect from candidates.'
-			}
-		];
-
-		const modal = document.getElementById('vlog-modal');
-		const modalScroll = modal.querySelector('.vlog-modal-scroll');
-		const modalProgressBar = document.getElementById('vlog-modal-progress-bar');
-		const modalImage = document.getElementById('vlog-modal-image');
-		const modalTitle = document.getElementById('vlog-modal-title');
-		const modalDate = document.getElementById('vlog-modal-date');
-		const modalReadtime = document.getElementById('vlog-modal-readtime');
-		const modalCategory = document.getElementById('vlog-modal-category');
-		const modalDescription = document.getElementById('vlog-modal-description');
-		const modalExtra = document.getElementById('vlog-modal-extra');
-		const WORDS_PER_MIN = 200;
-
-		function estimateReadTime(text) {
-			const words = text.trim().split(/\s+/).length;
-			return Math.max(1, Math.round(words / WORDS_PER_MIN));
-		}
-
-		function openVlogModal(idx) {
-			const data = vlogArticles[typeof idx === 'string' ? parseInt(idx, 10) : idx];
-			if (!data) return;
-			modalImage.innerHTML = `<img src="${data.image}" alt="${data.title}" loading="lazy" width="1200" height="675"/>`;
-			modalTitle.textContent = data.title;
-			modalDate.textContent = data.date;
-			modalReadtime.textContent = `${estimateReadTime(data.full)} min read`;
-			modalCategory.textContent = data.category;
-			modalDescription.innerHTML = data.full.split('\n\n').map(p => `<p>${p}</p>`).join('');
-			modalExtra.innerHTML = '';
-			modalScroll.scrollTop = 0;
-			modalProgressBar.style.width = '0%';
-
-			document.body.classList.add('vlog-modal-open');
-			modal.classList.add('is-open');
-			modal.removeAttribute('aria-hidden');
-			modal.dataset.previousFocus = document.activeElement ? (document.activeElement.id || '') : '';
-			modal.tabIndex = -1;
-			modal.focus();
-		}
-
-		function closeVlogModal() {
-			if (!modal.classList.contains('is-open')) return;
-			modal.classList.remove('is-open');
-			modal.setAttribute('aria-hidden', 'true');
-			document.body.classList.remove('vlog-modal-open');
-			try {
-				const prev = modal.dataset.previousFocus;
-				if (prev) { const el = document.getElementById(prev); if (el) el.focus(); }
-			} catch (e) {}
-		}
-
-		document.querySelectorAll('.vlog-readmore').forEach(el => {
-			el.addEventListener('click', function (e) {
-				e.preventDefault();
-				openVlogModal(this.dataset.index);
-			});
-		});
-		document.querySelectorAll('[data-vlog-dismiss]').forEach(el => {
-			el.addEventListener('click', closeVlogModal);
-		});
-		window.addEventListener('keydown', function (e) {
-			if (e.key === 'Escape') {
-				closeVlogModal();
-				closePmModal();
-			}
-		});
-		modalScroll.addEventListener('scroll', function () {
-			const max = modalScroll.scrollHeight - modalScroll.clientHeight;
-			const pct = max > 0 ? (modalScroll.scrollTop / max) * 100 : 0;
-			modalProgressBar.style.width = pct + '%';
-		});
-	</script>
-	<script>
-		// Theme toggle: switches [data-theme] on <html>, persists choice, keeps icon/aria in sync
-		(function () {
-			var STORAGE_KEY = 'am-theme';
-			var btn = document.getElementById('theme-toggle');
-			if (!btn) return;
-			var icon = btn.querySelector('i');
-
-			function apply(theme) {
-				if (theme === 'light') {
-					document.documentElement.setAttribute('data-theme', 'light');
-					icon.className = 'bi bi-sun-fill';
-					btn.setAttribute('aria-pressed', 'true');
-					btn.setAttribute('aria-label', 'Switch to dark theme');
-				} else {
-					document.documentElement.removeAttribute('data-theme');
-					icon.className = 'bi bi-moon-stars-fill';
-					btn.setAttribute('aria-pressed', 'false');
-					btn.setAttribute('aria-label', 'Switch to light theme');
-				}
-			}
-
-			var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-			apply(current);
-
-			btn.addEventListener('click', function () {
-				current = current === 'light' ? 'dark' : 'light';
-				try { localStorage.setItem(STORAGE_KEY, current); } catch (e) {}
-				apply(current);
-			});
-		})();
-	</script>
-	<script src="js/main.js" defer></script>
-	<script src="js/premium.js" defer></script>
-	<!-- Christmas greeting: does nothing except on 25 December 2026, Sri Lanka time -->
-	<script src="js/christmas-greeting.js" defer></script>
-
-
+<script src="js/site.js" defer></script>
+<!-- Christmas greeting: does nothing except on 25 December 2026, Sri Lanka time -->
+<script src="js/christmas-greeting.js" defer></script>
 </body>
 
 </html>
