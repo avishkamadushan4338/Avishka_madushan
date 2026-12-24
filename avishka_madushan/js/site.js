@@ -110,10 +110,10 @@
     var a = out(part(t, 0, 2.6)), away = Math.min(1, k * 1.9);
     city.style.transform = 'translate3d(' + px(mx * -14) + ',' + px(my * -6) + ',0) scale(' + (mix(1.22, 1.02, a) + k * 0.55 + sin(t * 0.25) * 0.008).toFixed(4) + ')';
     cityShade.style.setProperty('--dim', mix(0.9, k * 0.72, a).toFixed(3));
-    trees.forEach(function (tree, i) {
-      var side = i ? 1 : -1, r = out(part(t, 0.7 + i * 0.15, 2.3 + i * 0.15));
-      tree.style.transform = 'translate3d(' + px(side * (away * vw * 0.5 + (1 - r) * 60) - mx * 26) + ',' + px((1 - r) * vh * 0.5 + away * vh * 0.2) +
-        ',0) rotate(' + turn(sin(t * 0.9 + i * 2) * 0.9) + ') scale(' + (1 + away * 0.7).toFixed(4) + ')';
+    trees.forEach(function (tree) {
+      var r = out(part(t, 0.7, 2.3));
+      tree.style.transform = 'translate3d(' + px(away * vw * 0.5 + (1 - r) * 60 - mx * 26) + ',' + px((1 - r) * vh * 0.5 + away * vh * 0.2) +
+        ',0) rotate(' + turn(sin(t * 0.9) * 0.9) + ') scale(' + (1 + away * 0.7).toFixed(4) + ')';
     });
     /* bells swing on their ribbons, harder when the page moves */
     swing += (Math.min(9, Math.abs(top - lastTop) * 0.3) - swing) * Math.min(1, dt * 2.4);
@@ -239,15 +239,28 @@
     stops.forEach(function (li) { li.classList.toggle('lit', p * (rect.height - 54) + 14 > li.offsetTop); });
   }
 
-  /* ── Scene 6: the laptop lands in the snow ── */
-  var contact = $('.contact'), sky = $('.contact-sky'), laptop = $('.laptop'), drift = $('.drift');
+  /* ── Scene 6: the square at the end of the street, where the laptop writes code ── */
+  var contact = $('.contact'), plaza = $('.plaza-city'), laptop = $('.laptop'), beam = $('.laptop-beam'), code = $('.laptop-code');
+  /* lower edge of every code line at the left of the screen and its slope, in thousandths of the picture; then where the line starts and ends */
+  var lines = [[161, 12, 95, 220], [191, 10, 105, 305], [217, 8, 110, 290], [239, 5, 115, 370], [264, 2, 120, 245], [289, 2, 125, 465], [317, -10, 140, 315], [343, -24, 150, 320], [374, -46, 155, 435],
+    [407, -56, 160, 330], [441, -72, 170, 415], [473, -82, 175, 510], [504, -92, 215, 370], [536, -104, 220, 455], [580, -110, 230, 410]];
+  function typed(row, x) {
+    function edge(i, at) { return i < 0 ? 0 : (lines[i][0] + lines[i][1] * (at - 150) / 200) / 10; }
+    var y = function (i, at) { return edge(i, at).toFixed(2) + '%'; };
+    if (row >= lines.length) return 'none';
+    return 'polygon(0 0,100% 0,100% ' + y(row - 1, 1000) + ',' + x / 10 + '% ' + y(row - 1, x) + ',' + x / 10 + '% ' + y(row, x) + ',0 ' + y(row, 0) + ')';
+  }
   function drawContact(t, dt) {
     var rect = contact.getBoundingClientRect();
     if (!near(rect)) return;
-    var p = ease('contact', part(vh - rect.top, vh * 0.15, Math.min(rect.height, vh * 1.25)), dt), k = out(part(p, 0.25, 0.95));
-    sky.style.transform = 'translate3d(0,' + px((1 - p) * -60) + ',0) scale(' + mix(1.12, 1, p).toFixed(3) + ')';
-    drift.style.transform = 'translate3d(0,' + px((1 - p) * 150) + ',0)';
-    laptop.style.transform = 'translate3d(0,' + px((1 - k) * vh * 0.5 + sin(t * 1.3) * 5) + ',0) rotateY(' + turn((1 - k) * -100 + sin(t * 0.9) * 7 + pointer.x * 4) + ')';
+    var p = ease('contact', part(vh - rect.top, vh * 0.15, phone ? Math.min(rect.height, vh * 1.25) : rect.height), dt), k = out(part(p, phone ? 0.25 : 0.18, phone ? 0.95 : 0.72));
+    var mx = ease('mx', pointer.x, dt * 0.45);
+    plaza.style.transform = 'translate3d(' + px(mx * -12) + ',0,0) scale(' + (mix(1.34, 1, inOut(p)) + sin(t * 0.25) * 0.006).toFixed(4) + ')';
+    laptop.style.transform = 'translate3d(' + px(mx * -22) + ',' + px((1 - k) * vh * -0.55 + sin(t * 1.3) * 6 * k) + ',0) rotateY(' + turn((1 - k) * -80 + sin(t * 0.7) * 5 + mx * 4) + ') scale(' + mix(0.7, 1, k).toFixed(4) + ')';
+    beam.style.opacity = (k * (0.82 + sin(t * 1.7) * 0.18)).toFixed(3);
+    /* one line after another, a pause to read it, then a new file */
+    var cycle = k > 0.9 ? (t * 1.9) % (lines.length + 9) : lines.length, row = Math.floor(cycle), line = lines[row];
+    code.style.clipPath = line ? typed(row, Math.round(mix(line[2], line[3], Math.min(1, (cycle - row) * 1.25)))) : 'none';
   }
 
   /* ── Header hides while reading down, returns on the way up ── */
