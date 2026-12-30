@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="winter">
+<html lang="en">
 
 <head>
 	<!-- ═══ PRIMARY SEO ═══ -->
@@ -116,7 +116,6 @@
 
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
-<canvas id="snow" aria-hidden="true"></canvas>
 
 <header class="top">
 	<nav aria-label="Main navigation">
@@ -153,17 +152,18 @@
 	<div class="opening">
 		<div class="stage" aria-hidden="true">
 			<div class="city">
-				<img src="images/site/city.webp" alt="" width="1536" height="1024">
-				<span class="fan fan-1"><img src="images/site/fan-1.webp" alt="" width="240" height="240"></span>
-				<span class="fan fan-2"><img src="images/site/fan-2.webp" alt="" width="240" height="240"></span>
+				<img src="images/site/city-night.webp" alt="" width="1536" height="1024">
+				<span class="fan fan-1"><img src="images/site/city-fan-1.webp" alt="" width="320" height="320"></span>
+				<span class="fan fan-2"><img src="images/site/city-fan-2.webp" alt="" width="320" height="320"></span>
 				<span class="road road-1"></span><span class="road road-2"></span><span class="road road-3"></span>
 			</div>
 			<span class="city-shade"></span>
 			<span class="city-dim"></span>
-			<span class="bells bells-left"><img src="images/site/bells.webp" alt="" width="420" height="394"></span>
-			<span class="bells bells-right"><img src="images/site/bells.webp" alt="" width="420" height="394"></span>
+			<span class="mark mark-left"><img src="images/site/code-tag.webp" alt="" width="420" height="420"></span>
+			<span class="mark mark-right"><img src="images/site/code-braces.webp" alt="" width="420" height="420"></span>
 			<div class="me">
 				<span class="me-glow"></span>
+				<img class="door" src="images/site/door.webp" alt="" width="620" height="1359">
 				<img class="me-photo" src="images/site/me.webp" alt="" width="900" height="1304">
 				<span class="me-light"></span><span class="me-light"></span>
 			</div>
@@ -179,6 +179,10 @@
 		</section>
 
 		<section class="about" id="about-section" aria-labelledby="about-title">
+			<div class="about-art" aria-hidden="true">
+				<img src="images/site/door.webp" alt="" width="620" height="1359" loading="lazy">
+				<img src="images/site/me.webp" alt="" width="900" height="1304" loading="lazy">
+			</div>
 			<div class="about-text">
 				<h2 id="about-title" class="h-m reveal"><span class="w"><i>I</i></span> <span class="w"><i>build</i></span> <span class="w"><i>meaningful</i></span> <span class="w"><i>software</i></span> <span class="w"><i>and</i></span> <span class="w"><i>turn</i></span> <span class="w"><i>ideas</i></span> <span class="w"><i>into</i></span> <span class="w"><i>impact.</i></span></h2>
 				<p class="lead rise">I’m a Computer Science undergraduate and full stack developer focused on scalable, user-centered digital products. From modern web applications and Flutter apps to robust REST APIs, I enjoy turning complex problems into clean, practical solutions.</p>
@@ -202,7 +206,7 @@
 			</div>
 			<div class="cards">
 				<article class="card" data-type="group web mobile">
-					<span class="card-snow" aria-hidden="true"></span>
+					<span class="pins" aria-hidden="true"></span>
 					<div class="card-art"><span class="art"><img src="images/site/lak.webp" alt="" width="620" height="554" loading="lazy"><img class="shine" src="images/site/lak.webp" alt="" width="620" height="554" loading="lazy"></span><img class="cross" src="images/site/cross.webp" alt="" width="187" height="199" loading="lazy"></div>
 					<h3>Lakwedha</h3>
 					<p>A digital Ayurvedic doctor-channeling platform connecting patients with government-verified practitioners, built across a Flutter app, a Node.js API and two web portals.</p>
@@ -211,7 +215,7 @@
 					<button type="button" class="btn" data-open="case-ravana" aria-label="Open case study: Lakwedha">Open case study</button>
 				</article>
 				<article class="card" data-type="individual web mobile">
-					<span class="card-snow" aria-hidden="true"></span>
+					<span class="pins" aria-hidden="true"></span>
 					<div class="card-art"><span class="art"><img src="images/site/robot.webp" alt="" width="469" height="620" loading="lazy"><img class="shine" src="images/site/robot.webp" alt="" width="469" height="620" loading="lazy"></span></div>
 					<h3>Mathify</h3>
 					<p>A gamified cross-platform maths app that builds multiplication fluency in kids through adaptive lessons, achievements and rankings.</p>
@@ -220,7 +224,7 @@
 					<button type="button" class="btn" data-open="case-mathgenios" aria-label="Open case study: Mathify">Open case study</button>
 				</article>
 				<article class="card" data-type="individual web">
-					<span class="card-snow" aria-hidden="true"></span>
+					<span class="pins" aria-hidden="true"></span>
 					<div class="card-art"><span class="art"><img src="images/site/web.webp" alt="" width="584" height="599" loading="lazy"><img class="shine" src="images/site/web.webp" alt="" width="584" height="599" loading="lazy"></span></div>
 					<h3>This portfolio</h3>
 					<p>The website you are on, designed and built from scratch.</p>
@@ -234,7 +238,8 @@
 
 	<section class="services" id="services-section" aria-labelledby="services-title">
 		<div class="pin">
-			<img class="pine" src="images/site/pine.webp" alt="" width="1000" height="667" loading="lazy">
+			<span class="cables" aria-hidden="true"><img src="images/site/cables.webp" alt="" width="700" height="731" loading="lazy"></span>
+			<span class="podium" aria-hidden="true"><img src="images/site/stage.webp" alt="" width="1516" height="176" loading="lazy"></span>
 			<h2 id="services-title" class="h-l reveal"><span class="w"><i>What</i></span> <span class="w"><i>I</i></span> <span class="w"><i>can</i></span> <span class="w"><i>do</i></span></h2>
 			<ul class="orbit">
 				<li>
@@ -286,7 +291,9 @@
 	<section class="toolkit" id="skills-section" aria-labelledby="skills-title">
 		<h2 id="skills-title" class="h-l reveal"><span class="w"><i>My</i></span> <span class="w"><i>toolkit</i></span></h2>
 		<div class="keyboard">
+			<span class="board" aria-hidden="true"><span class="pins"></span></span>
 			<div class="keys">
+				<span class="pins" aria-hidden="true"></span>
 				<h3>Languages</h3>
 				<ul>
 					<li><span class="key"><img src="images/site/logos/python.svg" alt="" width="64" height="64" loading="lazy"></span>Python</li>
@@ -298,6 +305,7 @@
 				</ul>
 			</div>
 			<div class="keys">
+				<span class="pins" aria-hidden="true"></span>
 				<h3>Frontend</h3>
 				<ul>
 					<li><span class="key"><img src="images/site/logos/react.svg" alt="" width="64" height="64" loading="lazy"></span>React</li>
@@ -306,6 +314,7 @@
 				</ul>
 			</div>
 			<div class="keys">
+				<span class="pins" aria-hidden="true"></span>
 				<h3>Mobile and backend</h3>
 				<ul>
 					<li><span class="key"><img src="images/site/logos/flutter.svg" alt="" width="64" height="64" loading="lazy"></span>Flutter</li>
@@ -314,6 +323,7 @@
 				</ul>
 			</div>
 			<div class="keys">
+				<span class="pins" aria-hidden="true"></span>
 				<h3>Databases</h3>
 				<ul>
 					<li><span class="key"><img src="images/site/logos/mongodb.svg" alt="" width="64" height="64" loading="lazy"></span>MongoDB</li>
@@ -321,6 +331,7 @@
 				</ul>
 			</div>
 			<div class="keys">
+				<span class="pins" aria-hidden="true"></span>
 				<h3>Tools</h3>
 				<ul>
 					<li><span class="key"><img src="images/site/logos/git.svg" alt="" width="64" height="64" loading="lazy"></span>Git</li>
@@ -335,12 +346,14 @@
 	</section>
 
 	<section class="education" id="resume-section" aria-labelledby="education-title">
+		<span class="cables cables-left" aria-hidden="true"><img src="images/site/cables.webp" alt="" width="700" height="731" loading="lazy"></span>
 		<div class="education-head">
 			<h2 id="education-title" class="h-m reveal"><span class="w"><i>My</i></span> <span class="w"><i>education</i></span></h2>
 			<p class="lead rise">The degrees, certifications and coursework that shape how I build software today.</p>
 		</div>
 		<ol class="path">
 			<li>
+				<img class="cap" src="images/site/cap.webp" alt="" width="500" height="421" loading="lazy">
 				<h3>BSc (Hons) Computer Science</h3>
 				<p>University of Westminster, affiliated with Informatics Institute of Technology</p>
 				<p class="soft">2025 to present</p>
@@ -369,6 +382,7 @@
 	</section>
 
 	<section class="blog" id="blog-section" aria-labelledby="blog-title">
+		<span class="cables" aria-hidden="true"><img src="images/site/cables.webp" alt="" width="700" height="731" loading="lazy"></span>
 		<h2 id="blog-title" class="h-l reveal"><span class="w"><i>From</i></span> <span class="w"><i>my</i></span> <span class="w"><i>blog</i></span></h2>
 		<ul>
 			<li><button type="button" data-open="article-0">
@@ -394,13 +408,13 @@
 		<div class="contact-frame">
 		<div class="plaza" aria-hidden="true">
 			<div class="plaza-city">
-				<img src="images/site/plaza.webp" alt="" width="1536" height="1024" loading="lazy">
-				<span class="fan fan-l1"><img src="images/site/plaza-fan-1.webp" alt="" width="160" height="160" loading="lazy"></span>
-				<span class="fan fan-l2"><img src="images/site/plaza-fan-1.webp" alt="" width="160" height="160" loading="lazy"></span>
-				<span class="fan fan-l3"><img src="images/site/plaza-fan-1.webp" alt="" width="160" height="160" loading="lazy"></span>
-				<span class="fan fan-r1"><img src="images/site/plaza-fan-2.webp" alt="" width="160" height="160" loading="lazy"></span>
-				<span class="fan fan-r2"><img src="images/site/plaza-fan-2.webp" alt="" width="160" height="160" loading="lazy"></span>
-				<span class="fan fan-r3"><img src="images/site/plaza-fan-2.webp" alt="" width="160" height="160" loading="lazy"></span>
+				<img src="images/site/square.webp" alt="" width="1536" height="1024" loading="lazy">
+				<span class="fan fan-l1"><img src="images/site/square-fan-1.webp" alt="" width="160" height="160" loading="lazy"></span>
+				<span class="fan fan-l2"><img src="images/site/square-fan-1.webp" alt="" width="160" height="160" loading="lazy"></span>
+				<span class="fan fan-l3"><img src="images/site/square-fan-1.webp" alt="" width="160" height="160" loading="lazy"></span>
+				<span class="fan fan-r1"><img src="images/site/square-fan-2.webp" alt="" width="160" height="160" loading="lazy"></span>
+				<span class="fan fan-r2"><img src="images/site/square-fan-2.webp" alt="" width="160" height="160" loading="lazy"></span>
+				<span class="fan fan-r3"><img src="images/site/square-fan-2.webp" alt="" width="160" height="160" loading="lazy"></span>
 				<span class="road road-1"></span><span class="road road-2"></span><span class="road road-3"></span>
 			</div>
 			<span class="plaza-shade"></span>
@@ -485,10 +499,10 @@
 			<img src="images/project-5.webp" alt="Personal Portfolio Website screenshot" width="1200" height="675" loading="lazy">
 			<h2 id="case-portfolio-title">Personal Portfolio Website</h2>
 			<p class="lead">The website you are on: a single-page portfolio with scroll-driven 3D scenes, built without a framework.</p>
-			<p>A responsive single-page portfolio built as a static HTML, CSS and JavaScript site with no build step. The scenes are driven by scrolling: the hero box moves into the introduction, project cards turn into place, services orbit, and the toolkit builds itself as a keyboard.</p>
+			<p>A responsive single-page portfolio built as a static HTML, CSS and JavaScript site with no build step. The scenes are driven by scrolling: the portrait walks from the hero into the introduction, project cards turn into place, services orbit, and the toolkit builds itself as a keyboard.</p>
 			<p>The page stays complete without the animation. Visitors who prefer reduced motion get a still version of the same layout, and the content is plain HTML that search engines and screen readers can read.</p>
 			<h3>Key features</h3>
-			<ul><li>Scroll-driven 3D scenes written without an animation library</li><li>Natural snowfall drawn in WebGL</li><li>Case studies and articles that open without leaving the page</li><li>Projects that can be filtered by type</li><li>Still version for reduced motion</li><li>Open Graph, Twitter Card, JSON-LD and llms.txt</li></ul>
+			<ul><li>Scroll-driven 3D scenes written without an animation library</li><li>A hardware city with turning fans and travelling light</li><li>Case studies and articles that open without leaving the page</li><li>Projects that can be filtered by type</li><li>Still version for reduced motion</li><li>Open Graph, Twitter Card, JSON-LD and llms.txt</li></ul>
 			<h3>Built with</h3>
 			<p>HTML5, CSS3, JavaScript, WebGL, Figma</p>
 			<h3>Updates</h3>
@@ -543,8 +557,6 @@
 	</dialog>
 
 <script src="js/site.js" defer></script>
-<!-- Christmas greeting: does nothing except on 25 December 2026, Sri Lanka time -->
-<script src="js/christmas-greeting.js" defer></script>
 </body>
 
 </html>

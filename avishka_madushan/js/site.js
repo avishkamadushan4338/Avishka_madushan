@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   Avishka Madushan: scroll scenes, snow, filters and dialogs
+   Avishka Madushan: scroll scenes, filters and dialogs
    The page is complete without this file. Scenes run only when
    <html> has the class "motion" (set in the page head).
    ═══════════════════════════════════════════════════════════ */
@@ -54,13 +54,13 @@
       if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  $$('.reveal, .rise').forEach(function (el) { seen.observe(el); });
+  $$('.reveal, .rise, .cables').forEach(function (el) { seen.observe(el); });
 
   /* light sweeps run only in the sections on screen */
   var live = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { e.target.classList.toggle('live', e.isIntersecting); });
   });
-  $$('.opening, .projects, .services, .contact').forEach(function (el) { live.observe(el); });
+  $$('.opening, .projects, .services, .education, .blog, .contact').forEach(function (el) { live.observe(el); });
 
   /* ── Helpers ── */
   var sin = Math.sin, cos = Math.cos;
@@ -105,18 +105,18 @@
   /* ── Scene 1: the portrait walks from the hero to the introduction ── */
   var opening = $('.opening'), me = $('.me'), photo = $('.me-photo'), light = $$('.me-light'), glow = $('.me-glow');
   var name = $('.name'), intro = [$('.hero-intro'), $('.hero-actions')];
-  var city = $('.city'), cityDim = $('.city-dim'), bells = $$('.bells'), swing = 0, lastTop = 0;
-  /* scrolling drives down the snowy street */
+  var city = $('.city'), cityDim = $('.city-dim'), marks = $$('.mark'), door = $('.door'), swing = 0, lastTop = 0;
+  /* scrolling drives down the street */
   function drawCity(t, dt, top, k, mx, my) {
     var a = out(part(t, 0, 2.6)), away = Math.min(1, k * 1.9);
     city.style.transform = 'translate3d(' + px(mx * -14) + ',' + px(my * -6) + ',0) scale(' + (mix(1.22, 1.02, a) + k * 0.55 + sin(t * 0.25) * 0.008).toFixed(4) + ')';
     cityDim.style.opacity = mix(0.9, k * 0.72, a).toFixed(3);
-    /* bells swing on their ribbons, harder when the page moves */
+    /* the code symbols swing, harder when the page moves */
     swing += (Math.min(9, Math.abs(top - lastTop) * 0.3) - swing) * Math.min(1, dt * 2.4);
     lastTop = top;
-    bells.forEach(function (bell, i) {
+    marks.forEach(function (mark, i) {
       var r = out(part(t, 0.9 + i * 0.2, 2.4 + i * 0.2));
-      bell.style.transform = 'translate3d(' + px(mx * -20) + ',' + px((r - 1 - k * 1.2) * vh * 0.5) + ',0) rotate(' +
+      mark.style.transform = 'translate3d(' + px(mx * -20) + ',' + px((r - 1 - k * 1.2) * vh * 0.5) + ',0) rotate(' +
         turn(sin(t * 2.1 + i * 1.3) * (3.2 + swing) + (1 - r) * 14) + ')';
     });
   }
@@ -129,7 +129,12 @@
     var mx = ease('mx', pointer.x, dt * 0.45), my = ease('my', pointer.y, dt * 0.45);
     drawCity(t, dt, rect.top, k, mx, my);
     /* nearer than the city, so the photo moves more; it steps forward while it crosses the street */
-    me.style.transform = 'translate3d(' + px(k * vw * 0.255 - mx * 9) + ',' + px((1 - a) * vh * 0.34) + ',0) scale(' + (mix(0.9, 1, a) + sin(p * Math.PI) * 0.06).toFixed(4) + ')';
+    me.style.transform = 'translate3d(' + px(k * vw * 0.255 - mx * 9) + ',' + px((1 - a) * vh * 0.34) + ',0) scale(' + (mix(0.9, 1, a) + sin(p * Math.PI) * 0.06 - k * 0.14).toFixed(4) + ')';
+    /* a glass door full of code rises behind the portrait */
+    var d = phone ? 0 : out(part(k, 0.3, 1));
+    door.style.visibility = d ? 'visible' : 'hidden';
+    door.style.opacity = Math.min(1, d * 1.4).toFixed(3);
+    door.style.transform = 'perspective(1200px) translate3d(' + px(mx * 6) + ',' + px((1 - d) * vh * 0.4) + ',0) rotateY(' + turn((1 - d) * 70 + sin(t * 0.6) * 3) + ')';
     me.style.opacity = part(t, 0.2, 0.9);
     var breath = 'scaleY(' + (1 + sin(t * 1.4) * 0.0022).toFixed(5) + ')';
     photo.style.transform = breath;
@@ -177,7 +182,7 @@
   }
 
   /* ── Scene 3: services orbit, the one in front is explained ── */
-  var services = $('.services'), items = $$('.orbit li'), objects = items.map(function (li) { return $('.orbit-art', li); });
+  var services = $('.services'), podium = $('.podium'), items = $$('.orbit li'), objects = items.map(function (li) { return $('.orbit-art', li); });
   var step = Math.PI * 2 / items.length;
   function drawOrbit(t, dt) {
     var rect = services.getBoundingClientRect();
@@ -195,6 +200,7 @@
     /* rest on each service, then turn quickly to the next */
     var whole = Math.floor(scroll), spin = ease('spin', whole + inOut(part(scroll - whole, 0.3, 0.9)), dt);
     var radius = Math.min(vw * 0.36, 38.75 * rem), current = Math.round(spin);
+    podium.style.transform = 'translate3d(0,' + px((1 - enter) * vh * 0.36 + sin(t * 0.9) * 3) + ',0) scale(' + mix(0.7, 1, enter).toFixed(4) + ')';
     items.forEach(function (li, i) {
       var a = (i - spin) * step + (1 - enter) * 2.4, f = 0.5 + 0.5 * cos(a);
       var s = mix(0.42, 1.12, f) * mix(0.5, 1, enter);
@@ -208,12 +214,20 @@
 
   /* ── Scene 4: the toolkit builds itself as a keyboard, then a wave of light types on it ── */
   var toolkit = $('.toolkit'), keys = $$('.keys li'), caps = keys.map(function (li) { return $('.key', li); });
+  var board = $('.board'), panels = $$('.keys');
+  /* distance from the top of the section, without the element's own transform */
+  function topOf(el) { var y = 0; while (el && el !== toolkit) { y += el.offsetTop; el = el.offsetParent; } return y; }
   function drawKeys(t, dt) {
     var rect = toolkit.getBoundingClientRect();
     if (!near(rect)) return;
+    /* the panel rises first, then the keys land on it */
+    (vw > 760 ? [board] : panels).forEach(function (panel, i) {
+      var k = out(ease('panel' + i, part(vh - rect.top - topOf(panel), -vh * 0.1, vh * 0.3), dt));
+      panel.style.transform = k === 1 ? '' : 'translate3d(0,' + px((1 - k) * vh * 0.3) + ',0) scale(' + mix(0.86, 1, k).toFixed(4) + ')';
+    });
     keys.forEach(function (li, i) {
       var row = vw > 760 ? Math.floor(i / 7) : 0, col = vw > 760 ? i % 7 : i % 3;
-      var top = rect.top + li.offsetTop;
+      var top = rect.top + topOf(li);
       var k = out(ease('key' + i, part(vh - top - col * vh * 0.035, 0, vh * 0.42), dt));
       li.style.transform = k === 1 ? '' : 'translate3d(' + px((1 - k) * (col - (vw > 760 ? 3 : 1)) * 60) + ',' + px((1 - k) * vh * 0.5) + ',' + px((1 - k) * -500) + ') rotateX(' + turn((1 - k) * 80) +
         ') rotateY(' + turn((1 - k) * (i % 2 ? 110 : -110)) + ')';
@@ -251,7 +265,8 @@
     var p = ease('contact', part(vh - rect.top, vh * 0.15, phone ? Math.min(rect.height, vh * 1.25) : rect.height), dt), k = out(part(p, phone ? 0.25 : 0.18, phone ? 0.95 : 0.72));
     var mx = ease('mx', pointer.x, dt * 0.45);
     plaza.style.transform = 'translate3d(' + px(mx * -12) + ',0,0) scale(' + (mix(1.34, 1, inOut(p)) + sin(t * 0.25) * 0.006).toFixed(4) + ')';
-    laptop.style.transform = 'translate3d(' + px(mx * -22) + ',' + px((1 - k) * vh * -0.55 + sin(t * 1.3) * 6 * k) + ',0) rotateY(' + turn((1 - k) * -80 + sin(t * 0.7) * 5 + mx * 4) + ') scale(' + mix(0.7, 1, k).toFixed(4) + ')';
+    laptop.style.transform = 'translate3d(' + px(mx * -22) + ',' + px((1 - k) * vh * (phone ? -0.16 : -0.55) + sin(t * 1.3) * 6 * k) + ',0) rotateY(' + turn((1 - k) * -80 + sin(t * 0.7) * 5 + mx * 4) + ') scale(' + mix(0.7, 1, k).toFixed(4) + ')';
+    laptop.style.opacity = phone ? clamp(k * 1.6).toFixed(3) : '';
     beam.style.opacity = (k * (0.82 + sin(t * 1.7) * 0.18)).toFixed(3);
     /* one line after another, a pause to read it, then a new file */
     var cycle = k > 0.9 ? (t * 1.9) % (lines.length + 9) : lines.length, row = Math.floor(cycle), line = lines[row];
@@ -267,93 +282,19 @@
   }, { passive: true });
   top.addEventListener('focusin', function () { top.classList.remove('away'); });
 
-  /* ── Natural snowfall: a volume of flakes with wind gusts, distance blur and motion streaks ── */
-  function createSnow() {
-    var canvas = $('#snow');
-    if (!root.classList.contains('winter')) return null;
-    var gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
-    if (!gl) return null;
-    var program = gl.createProgram();
-    [[gl.VERTEX_SHADER,
-      'attribute vec3 pos;attribute vec4 q;uniform vec2 size;uniform float t,sc,ratio;varying float al,asp,ang,soft,sd;varying vec3 tint;' +
-      'void main(){float dc=10.,F=720.*1.866*ratio;float asr=max(size.x/size.y,1.);float d=3.6+25.*sqrt(pos.z);float Hh=d*.74,Ww=d*.6*asr+d*.3;' +
-      'float s=mix(.012,.036,q.x*q.x*q.x);float v=.55+.55*q.x+.25*q.y;' +
-      'float w=.42*t+.75*sin(.31*t)+.32*sin(.83*t+1.)+d*.012*sin(.5*t+d*.4);float dw=.42+.2325*cos(.31*t)+.2656*cos(.83*t+1.);' +
-      'float f=1.+2.2*q.z,a=.05+.11*q.w;vec2 p;p.x=mod(pos.x*Ww+w*(.75+.4*q.y)+a*sin(t*f+q.x*40.),Ww)-Ww*.5;' +
-      'p.y=mod(pos.y*Hh-t*v+sc,Hh)-Hh*.5+.5*a*cos(t*f*.8+q.w*30.);' +
-      'vec2 vel=vec2(dw*(.75+.4*q.y)+a*f*cos(t*f+q.x*40.),-v);float px=s*F/d;float coc=46.*ratio*abs(1./d-1./dc)*(d<dc?1.:.5);' +
-      'float st=length(vel)*F/d/62.;float wd=max(px+coc,1.5);float len=wd+st;' +
-      'al=pow(px/(px+coc),1.15)*mix(1.,wd/len,.55)*smoothstep(3.6,5.,d)*mix(.5,1.,smoothstep(4.,9.5,d));al*=mix(1.,.55,smoothstep(12.,28.,d));' +
-      'asp=wd/len;ang=atan(vel.y,vel.x);soft=clamp(coc/(px+coc),.25,1.);sd=q.w*6.283;tint=mix(vec3(1.),vec3(.7,.81,1.),smoothstep(5.,24.,d));' +
-      'gl_Position=vec4(p.x*3.732/d*size.y/size.x,p.y*3.732/d,0.,1.);gl_PointSize=len*1.7;}'],
-    [gl.FRAGMENT_SHADER,
-      'precision highp float;varying float al,asp,ang,soft,sd;varying vec3 tint;void main(){vec2 c=(gl_PointCoord-.5)*2.;c.y=-c.y;' +
-      'float ca=cos(ang),sa=sin(ang);vec2 r=vec2(ca*c.x+sa*c.y,-sa*c.x+ca*c.y);r.y/=asp;float th=atan(r.y,r.x+1e-4);' +
-      'float rad=length(r)*1.35*(1.+(1.-soft)*(.09*sin(2.*th+sd)+.06*sin(3.*th+sd*2.)));' +
-      'float k=1.-smoothstep(.55-soft*.55,1.,rad);k*=.82+.18*sin(r.x*6.+sd);k*=al;gl_FragColor=vec4(tint*k,k);}']
-    ].forEach(function (part) {
-      var shader = gl.createShader(part[0]);
-      gl.shaderSource(shader, part[1]);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-    });
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-    gl.useProgram(program);
-
-    var seed = 7, data = [], count = vw > 760 ? 1300 : 600;
-    for (var i = 0; i < count * 7; i++) { seed = (seed * 16807) % 2147483647; data.push(seed / 2147483647); }
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
-    [['pos', 3, 0], ['q', 4, 12]].forEach(function (a) {
-      var at = gl.getAttribLocation(program, a[0]);
-      gl.enableVertexAttribArray(at);
-      gl.vertexAttribPointer(at, a[1], gl.FLOAT, false, 28, a[2]);
-    });
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    var at = {};
-    ['size', 't', 'sc', 'ratio'].forEach(function (n) { at[n] = gl.getUniformLocation(program, n); });
-
-    return {
-      resize: function () {
-        /* soft flakes need no more than about two million pixels, whatever the screen */
-        var ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2.1e6 / (vw * vh))) * detail;
-        canvas.width = Math.round(vw * ratio);
-        canvas.height = Math.round(vh * ratio);
-        gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.uniform2f(at.size, canvas.width, canvas.height);
-        gl.uniform1f(at.ratio, ratio);
-      },
-      draw: function (t) {
-        gl.uniform1f(at.t, t + 20);
-        /* flakes drift past a little as the page moves */
-        gl.uniform1f(at.sc, window.scrollY / vh * 0.9);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.drawArrays(gl.POINTS, 0, Math.round(count * detail));
-      }
-    };
-  }
-
-  /* ── Keeps scrolling smooth: when frames arrive late, the snow gets simpler, then the light effects rest ── */
-  var detail = 1, frames = 0, spent = 0;
+  /* ── Keeps scrolling smooth: when frames keep arriving late, the light effects rest ── */
+  var frames = 0, spent = 0, slow = 0;
   function watch(ms) {
-    if (detail < 0.4 || clock < 3 || ms > 250) return;
+    if (slow > 1 || clock < 3 || ms > 250) return;
     spent += ms;
     if (++frames < 45) return;
-    if (spent / frames > 24) {
-      detail = detail === 1 ? 0.6 : 0.36;
-      root.classList.toggle('calm', detail < 0.4);
-      if (snow) snow.resize();
-    }
+    if (spent / frames > 24 && ++slow > 1) root.classList.add('calm');
     frames = spent = 0;
   }
 
   /* ── One loop draws whatever is on screen; browsers pause it in hidden tabs ── */
   measure();
-  var snow = createSnow();
-  if (snow) snow.resize();
-  window.addEventListener('resize', function () { measure(); if (snow) snow.resize(); });
+  window.addEventListener('resize', measure);
 
   function draw(t, dt) {
     drawMe(t, dt);
@@ -362,7 +303,6 @@
     drawKeys(t, dt);
     drawPath(dt);
     drawContact(t, dt);
-    if (snow) snow.draw(t);
   }
   var clock = 0, before;
   function loop(now) {
@@ -370,8 +310,8 @@
     var late = before === undefined ? 0 : now - before;
     before = now;
     clock += dt;
-    /* the page rests while a dialog or the greeting is in front of it */
-    if (!$('dialog[open]') && !(clock > 3 && $('.xmas'))) { watch(late); draw(clock, dt); }
+    /* the page rests while a dialog is in front of it */
+    if (!$('dialog[open]')) { watch(late); draw(clock, dt); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
