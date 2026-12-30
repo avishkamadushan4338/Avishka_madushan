@@ -1,0 +1,58 @@
+/* New Year greeting behind the hero. Loaded by js/new-year-greeting.js on 1 January 2027 only. */
+@font-face {
+  font-family: 'Mea Culpa New Year';
+  src: url('../fonts/mea-culpa/mea-culpa-new-year.woff2') format('woff2');
+  font-display: block;
+}
+
+/* fireworks: fills the sky of the street picture and moves with it */
+.ny-sky { position: absolute; left: 0; top: 0; width: 100%; height: 65.625%; pointer-events: none; }
+
+/* greeting: on both sides of the portrait and behind it, sized from the portrait */
+.ny {
+  --ny-size: calc(var(--me-h) * .185);
+  position: absolute; inset: 0; pointer-events: none;
+}
+.ny-half { position: absolute; top: calc(var(--me-top) + var(--me-h) * .05); display: grid; justify-items: center; }
+.ny-half:first-child { right: calc(50% + var(--me-h) * .185); }
+.ny-half:last-child { left: calc(50% + var(--me-h) * .145); }
+.ny-word {
+  padding: 0 .35em; margin-bottom: -.22em;
+  font: 400 calc(var(--ny-size) * .62)/1.5 'Mea Culpa New Year', cursive; white-space: nowrap;
+  color: #FFD27A; background: linear-gradient(#FFF6DE 25%, #FFC44D 78%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.ny-year { display: block; height: var(--ny-size); width: auto; max-width: none; }
+
+.ny-year { animation: ny-rise 1s var(--ease) .15s both; }
+.ny-half:last-child .ny-year { animation-delay: .35s; }
+.ny-word { animation: ny-write .8s ease-out .7s both; }
+.ny-half:last-child .ny-word { animation-delay: 1.3s; animation-duration: 1.1s; }
+@keyframes ny-rise { from { opacity: 0; transform: translateY(45%) scale(.86); } }
+@keyframes ny-write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+
+/* the code symbols wait until the greeting has gone */
+.mark { transition: opacity .7s; }
+.ny-on .mark { opacity: 0; transition: none; }
+
+/* read by screen readers */
+.ny-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* the same breakpoints as css/site.css */
+@media (max-width: 760px), (max-height: 560px), (max-aspect-ratio: 1/1) {
+  .ny { --ny-size: min(var(--me-h) * .11, 14.6vw); }
+  .ny-half { top: calc(var(--me-top) + var(--me-h) * .03); }
+  .ny-half:first-child { right: calc(50% + var(--me-h) * .12); }
+  .ny-half:last-child { left: calc(50% + var(--me-h) * .085); }
+  .ny-word { font-size: calc(var(--ny-size) * .56); }
+}
+/* a phone held sideways: one line at the top, between the menu and the portrait */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .ny { --ny-size: min(3rem, 5.4vw); display: flex; align-items: center; inset: .75rem auto auto calc(var(--edge) + 5rem); }
+  .ny-half { display: contents; }
+  .ny-word { margin: 0; padding: 0 .15em; font-size: calc(var(--ny-size) * .72); }
+  .ny-year { order: 1; margin-left: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-word, .ny-year { animation: none; }
+  .mark { transition: none; }
+}
